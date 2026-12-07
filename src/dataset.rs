@@ -14,7 +14,10 @@ use std::fs::{File, OpenOptions};
 use std::io::{BufRead, BufReader, Write};
 use std::process::Command;
 use std::str::FromStr;
-use std::{thread, time::Duration};
+use std::{
+    thread,
+    time::{Duration, Instant},
+};
 
 #[derive(Debug, serde::Deserialize, Serialize)]
 pub struct Dataset {
@@ -245,7 +248,7 @@ impl Dataset {
         let mut wtr = csv::WriterBuilder::new()
             .has_headers(file.metadata().unwrap().len() == 0)
             .from_writer(file);
-        let client = Client::new();
+        let client = http_client();
         let mut failed = 0;
         for card in todo {
             let result = match fetch_api_response(&client, &card.spotify).await {
@@ -297,8 +300,9 @@ impl Dataset {
         let mut output_file = open_output("songs.jsonl", all);
         let mut error_file = open_output("errors.jsonl", false);
         let mut rng = rand::rng();
-        let client = Client::new();
+        let client = http_client();
         let mut failed = 0;
+        let mut last_odesli: Option<Instant> = None;
         for (i, card) in todo.iter().enumerate() {
             if i > 0 {
                 // YouTube dislikes quick successive requests.
@@ -310,7 +314,17 @@ impl Dataset {
                 _ => search_youtube(card),
             };
             if video.is_none() {
-                video = odesli_youtube(&client, &card.spotify_id).await;
+                // Odesli's free tier allows 10 requests per minute.
+                let wait = last_odesli
+                    .and_then(|last| Duration::from_millis(6500).checked_sub(last.elapsed()));
+                if let Some(wait) = wait {
+                    tokio::time::sleep(wait).await;
+                }
+                last_odesli = Some(Instant::now());
+                match odesli_youtube(&client, &card.spotify_id).await {
+                    Ok(found) => video = Some(found),
+                    Err(e) => warn!("Odesli: {e}"),
+                }
             }
             match video {
                 Some(video) => {
@@ -489,7 +503,7 @@ fn day_number(date: &str) -> Option<i64> {
 }
 
 /// For tracks the lookup service refuses: title, artists and release date from Spotify's public
-/// embed page, the ISRC (if any) from the Deezer track of that name released within a day of that date.
+/// embed page, the ISRC (if any) from the matching Deezer track.
 async fn fetch_fallback(
     client: &Client,
     spotify_id: &str,
@@ -517,25 +531,21 @@ async fn fetch_fallback(
     // some tracks have none: then no Deezer track can be told apart, so no ISRC
     let day = day_number(date);
 
-    let hits: Value = client
-        .get(reqwest::Url::parse_with_params(
+    let hits = deezer(
+        client,
+        reqwest::Url::parse_with_params(
             "https://api.deezer.com/search",
             [("q", format!("{} {title}", artists.join(" ")).as_str()), ("limit", "5")],
-        )?)
-        .send()
-        .await?
-        .error_for_status()?
-        .json()
-        .await?;
+        )?,
+    )
+    .await?;
+    // The track released within a day of Spotify's date, else the first of the same title and artist.
     let mut isrc = None;
+    let mut same_name = None;
+    let same = |value: &Value, name: &str| value.as_str().is_some_and(|v| v.to_lowercase() == name.to_lowercase());
     for hit in hits["data"].as_array().into_iter().flatten() {
-        let track: Value = client
-            .get(format!("https://api.deezer.com/track/{}", hit["id"]))
-            .send()
-            .await?
-            .error_for_status()?
-            .json()
-            .await?;
+        let url = format!("https://api.deezer.com/track/{}", hit["id"]).parse()?;
+        let track = deezer(client, url).await?;
         let released = track["release_date"].as_str().and_then(day_number);
         if let (Some(day), Some(released)) = (day, released)
             && (released - day).abs() <= 1
@@ -543,9 +553,16 @@ async fn fetch_fallback(
             isrc = track["isrc"].as_str().map(str::to_string);
             break;
         }
+        if same_name.is_none()
+            && same(&track["title"], title)
+            && artists.first().is_some_and(|artist| same(&track["artist"]["name"], artist))
+        {
+            same_name = track["isrc"].as_str().map(str::to_string);
+        }
     }
+    let isrc = isrc.or(same_name);
     if isrc.is_none() {
-        warn!("{spotify_id}: no Deezer track \"{} {title}\" released around {}, no ISRC", artists.join(" "), date.get(..10).unwrap_or("an unknown date"));
+        warn!("{spotify_id}: no Deezer track \"{} {title}\", no ISRC", artists.join(" "));
     }
     Ok(APIResponse {
         spotify_id: spotify_id.to_string(),
@@ -557,23 +574,41 @@ async fn fetch_fallback(
     })
 }
 
+/// A Deezer API response. Deezer reports errors, like an exceeded quota, with status 200.
+async fn deezer(client: &Client, url: reqwest::Url) -> Result<Value, Box<dyn std::error::Error>> {
+    // Deezer allows 50 requests per 5 seconds.
+    tokio::time::sleep(Duration::from_millis(120)).await;
+    let response: Value = client.get(url).send().await?.error_for_status()?.json().await?;
+    match response.get("error") {
+        Some(error) => Err(format!("Deezer: {error}").into()),
+        None => Ok(response),
+    }
+}
+
+/// Some services refuse requests without a user agent.
+fn http_client() -> Client {
+    Client::builder().user_agent("hitster-playlists").build().unwrap()
+}
+
 /// The YouTube video Odesli (song.link) links to a Spotify track.
-async fn odesli_youtube(client: &Client, spotify_id: &str) -> Option<FinalVideoResult> {
+async fn odesli_youtube(
+    client: &Client,
+    spotify_id: &str,
+) -> Result<FinalVideoResult, Box<dyn std::error::Error>> {
     let links: Value = client
         .get(format!("https://api.song.link/v1-alpha.1/links?url=spotify:track:{spotify_id}"))
         .send()
-        .await
-        .ok()?
-        .error_for_status()
-        .ok()?
+        .await?
+        .error_for_status()?
         .json()
-        .await
-        .ok()?;
-    let entity = &links["entitiesByUniqueId"][links["linksByPlatform"]["youtube"]["entityUniqueId"].as_str()?];
-    let id = entity["id"].as_str()?;
-    Some(FinalVideoResult {
+        .await?;
+    let entity = &links["entitiesByUniqueId"][links["linksByPlatform"]["youtube"]["entityUniqueId"].as_str().unwrap_or_default()];
+    let (Some(id), Some(title)) = (entity["id"].as_str(), entity["title"].as_str()) else {
+        return Err(format!("no YouTube video for {spotify_id}").into());
+    };
+    Ok(FinalVideoResult {
         id: id.to_string(),
-        title: entity["title"].as_str()?.to_string(),
+        title: title.to_string(),
         url: format!("https://www.youtube.com/watch?v={id}"),
         spotify_id: spotify_id.to_string(),
     })
