@@ -187,6 +187,17 @@ fn read_videos() -> HashMap<String, FinalVideoResult> {
         .collect()
 }
 
+/// Open `name` for appending, or truncate it if `all`.
+fn open_output(name: &str, all: bool) -> File {
+    OpenOptions::new()
+        .create(true)
+        .write(true)
+        .append(!all)
+        .truncate(all)
+        .open(name)
+        .unwrap()
+}
+
 fn playlist_name(gameset: &SpotifyGameset) -> String {
     let country_code = gameset.gameset_data.guess_country_code();
     if gameset.gameset_data.gameset_name == "Hitster Original" {
@@ -197,15 +208,44 @@ fn playlist_name(gameset: &SpotifyGameset) -> String {
 }
 
 impl Spotify {
-    /// Look up title, artist, ISRC and year of every track and write `all_songs.csv`.
-    pub async fn tracks(&self) {
-        let client = Client::new();
+    /// Look up title, artist, ISRC and year of unknown tracks and append them to `all_songs.csv`.
+    pub async fn tracks(&self, all: bool, limit: Option<usize>) {
+        let known: HashSet<String> = if all {
+            HashSet::new()
+        } else {
+            read_csv::<Card>("all_songs.csv")
+                .unwrap_or_default()
+                .into_iter()
+                .map(|card| card.spotify_id)
+                .collect()
+        };
         let mut seen = HashSet::new();
-        let mut wtr = csv::Writer::from_path("all_songs.csv").unwrap();
-        for card in self.gamesets.iter().flat_map(|g| &g.gameset_data.cards) {
-            if !seen.insert(&card.Spotify) {
-                continue;
-            }
+        let unique: Vec<&SpotifyCard> = self
+            .gamesets
+            .iter()
+            .flat_map(|g| &g.gameset_data.cards)
+            .filter(|card| seen.insert(&card.Spotify))
+            .collect();
+        let unknown: Vec<_> = unique
+            .iter()
+            .filter(|card| !known.contains(&card.Spotify))
+            .collect();
+        let todo = &unknown[..unknown.len().min(limit.unwrap_or(usize::MAX))];
+        info!(
+            "{} of {} tracks already known, {} unknown, looking up {}",
+            unique.len() - unknown.len(),
+            unique.len(),
+            unknown.len(),
+            todo.len()
+        );
+
+        let file = open_output("all_songs.csv", all);
+        let mut wtr = csv::WriterBuilder::new()
+            .has_headers(file.metadata().unwrap().len() == 0)
+            .from_writer(file);
+        let client = Client::new();
+        let mut failed = 0;
+        for card in todo {
             match fetch_api_response(&client, &card.Spotify).await {
                 Some(api) => wtr
                     .serialize(Card {
@@ -217,26 +257,48 @@ impl Spotify {
                         CardNumber: card.CardNumber,
                     })
                     .unwrap(),
-                None => error!("API request failed for ID {}", card.Spotify),
+                None => {
+                    failed += 1;
+                    error!("API request failed for ID {}", card.Spotify);
+                }
             }
         }
         wtr.flush().unwrap();
+        info!("Looked up {}, failed {failed}", todo.len() - failed);
     }
 
-    /// Search a YouTube video by ISRC for every row of `all_songs.csv`.
-    pub fn videos(&self) {
+    /// Search a YouTube video by ISRC for rows of `all_songs.csv` missing in `songs.jsonl`.
+    pub fn videos(&self, all: bool, limit: Option<usize>) {
         let cards: Vec<Card> = read_csv("all_songs.csv").unwrap();
-        let open = |name| OpenOptions::new().create(true).append(true).open(name).unwrap();
-        let mut output_file = open("songs.jsonl");
-        let mut error_file = open("errors.jsonl");
+        let known = if all { HashMap::new() } else { read_videos() };
+        let unknown: Vec<&Card> = cards
+            .iter()
+            .filter(|card| !known.contains_key(&card.spotify_id))
+            .collect();
+        let todo = &unknown[..unknown.len().min(limit.unwrap_or(usize::MAX))];
+        info!(
+            "{} of {} songs already have a video, {} without, searching {}",
+            cards.len() - unknown.len(),
+            cards.len(),
+            unknown.len(),
+            todo.len()
+        );
+        let mut output_file = open_output("songs.jsonl", all);
+        let mut error_file = open_output("errors.jsonl", false);
         let mut rng = rand::rng();
-        for card in cards {
+        let mut failed = 0;
+        for (i, card) in todo.iter().enumerate() {
+            if i > 0 {
+                // YouTube dislikes quick successive requests.
+                thread::sleep(Duration::from_millis(rng.random_range(1500..3500)));
+            }
             info!("{} - {} - {}", card.spotify_id, card.artist, card.title);
-            match search_youtube(&card) {
+            match search_youtube(card) {
                 Some(video) => {
                     writeln!(output_file, "{}", serde_json::to_string(&video).unwrap()).unwrap()
                 }
                 None => {
+                    failed += 1;
                     error!("No result for {}", card.spotify_id);
                     let entry = serde_json::json!({
                         "spotify_id": card.spotify_id,
@@ -246,9 +308,8 @@ impl Spotify {
                     writeln!(error_file, "{entry}").unwrap();
                 }
             }
-            // YouTube dislikes quick successive requests.
-            thread::sleep(Duration::from_millis(rng.random_range(1500..3500)));
         }
+        info!("Found {}, failed {failed}", todo.len() - failed);
     }
 
     /// Write one playlist per set into `output/`.

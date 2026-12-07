@@ -31,6 +31,16 @@ To run the scripts or update the data yourself, you need your own **YouTube API 
 * `metadata`: update titles and durations
 * `hashes`: recompute hashes
 
+### Spotify pipeline
+`spotify [--database spotify.json] <command>` builds the playlists from Hitster's set database, in four stages:
+
+* `tracks`: Spotify IDs of the database -> title, artist, ISRC, year in `all_songs.csv` (via sp-api.dominikstahl.dev)
+* `videos`: rows of `all_songs.csv` -> YouTube video by ISRC (yt-dlp) in `songs.jsonl`, failures in `errors.jsonl`
+* `playlists`: database + `all_songs.csv` + `songs.jsonl` -> one playlist per set in `output/`
+* `sets`: database -> set list `playlists.csv`
+
+`tracks` and `videos` only look up what is missing in their output file and append to it. `--all` redoes everything and rewrites the file; `--limit <n>` stops after n lookups.
+
 ## Content
 The data includes all German Hitster cards from the original game, the [official Hitster website](https://hitstergame.com/de-de/), and the public playlist on [Spotify: Hitster - Deutsch](https://open.spotify.com/playlist/26zIHVncgI9HmHlgYWwnDi).
 

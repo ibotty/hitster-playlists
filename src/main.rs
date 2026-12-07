@@ -73,12 +73,22 @@ enum Command {
     },
 }
 
+#[derive(clap::Args, Debug)]
+struct Incremental {
+    /// Redo everything and rewrite the output file instead of appending missing items
+    #[arg(long)]
+    all: bool,
+    /// Stop after this many lookups
+    #[arg(long)]
+    limit: Option<usize>,
+}
+
 #[derive(Subcommand, Debug)]
 enum SpotifyCommand {
     /// Look up title, artist, ISRC and year of the tracks (all_songs.csv)
-    Tracks,
+    Tracks(Incremental),
     /// Search a YouTube video by ISRC (songs.jsonl, errors.jsonl)
-    Videos,
+    Videos(Incremental),
     /// Write one playlist per set into output/
     Playlists,
     /// Write the set list (playlists.csv)
@@ -102,8 +112,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     if let Command::Spotify { database, command } = &args.command {
         let spotify = spotify::Spotify::from_json(database);
         match command {
-            SpotifyCommand::Tracks => spotify.tracks().await,
-            SpotifyCommand::Videos => spotify.videos(),
+            SpotifyCommand::Tracks(i) => spotify.tracks(i.all, i.limit).await,
+            SpotifyCommand::Videos(i) => spotify.videos(i.all, i.limit),
             SpotifyCommand::Playlists => spotify.playlists(),
             SpotifyCommand::Sets => spotify.sets(),
         }
