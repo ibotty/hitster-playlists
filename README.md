@@ -21,6 +21,16 @@ To run the scripts or update the data yourself, you need your own **YouTube API 
    API_KEY=YOUR_YOUTUBE_API_KEY_HERE
    ```
 
+## Usage
+`cargo run --release -- <command>`; global options: `-i/--input-folder`, `-o/--output-folder`, `-f/--file` (repeatable), `-l/--log-level`.
+
+* `validate`: local checks of every card (exit 1 on failure)
+* `check [--api]`: completeness report, optionally with YouTube availability
+* `availability [-c DE]`: check availability (exit 1 if a video is blocked)
+* `update-urls [-c DE]`: replace blocked videos
+* `metadata`: update titles and durations
+* `hashes`: recompute hashes
+
 ## Content
 The data includes all German Hitster cards from the original game, the [official Hitster website](https://hitstergame.com/de-de/), and the public playlist on [Spotify: Hitster - Deutsch](https://open.spotify.com/playlist/26zIHVncgI9HmHlgYWwnDi).
 

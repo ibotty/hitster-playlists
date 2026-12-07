@@ -12,7 +12,7 @@ mod csv_parser;
 mod record;
 mod song;
 mod spotify;
-use clap::Parser;
+use clap::{Parser, Subcommand};
 use log::info;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
@@ -21,43 +21,50 @@ use std::sync::atomic::Ordering;
 #[command(version, about, long_about = None)]
 struct Args {
     /// Output folder for the updated playlists
-    #[arg(short, long, default_value = "")]
+    #[arg(short, long, default_value = "", global = true)]
     output_folder: String,
     /// Input folder containing the original playlists
-    #[arg(short, long, default_value = "playlists/")]
+    #[arg(short, long, default_value = "playlists/", global = true)]
     input_folder: String,
     /// List of files to check
-    #[arg(short, long)]
+    #[arg(short, long, global = true)]
     file: Vec<String>,
-    /// Update metadata of songs
-    #[arg(short, long)]
-    metadata: bool,
-    /// Check availability of songs
-    #[arg(short, long)]
-    availability: bool,
-    /// Update Video urls of songs to given location
-    #[arg(short, long)]
-    update_urls: bool,
+    /// Set the logging level (error, warn, info, debug, trace)
+    #[arg(short, long, default_value = "info", global = true)]
+    log_level: String,
+    #[command(subcommand)]
+    command: Command,
+}
+
+#[derive(clap::Args, Debug)]
+struct Country {
     /// Countrycode for checking the urls
     #[arg(short, long, default_value = "DE")]
     country: String,
-    /// Validate the hash and videoid of the songs in the playlists
-    #[arg(short, long)]
-    validate: bool,
-    /// Set the logging level (error, warn, info, debug, trace)
-    #[arg(short, long, default_value = "info")]
-    log_level: String,
-    #[arg(short, long)]
-    spotify: bool,
+}
+
+#[derive(Subcommand, Debug)]
+enum Command {
+    /// Validate the hash and videoid of the songs in the playlists (local checks only)
+    Validate,
+    /// Check completeness of all playlists
+    Check {
+        /// Also check YouTube availability (slow, uses API quota)
+        #[arg(long)]
+        api: bool,
+        #[command(flatten)]
+        country: Country,
+    },
+    /// Check availability of songs
+    Availability(Country),
+    /// Replace blocked Video urls of songs
+    UpdateUrls(Country),
+    /// Update metadata of songs
+    Metadata,
     /// Generate Hashes
-    #[arg(short, long)]
-    generate: bool,
-    /// Check completeness of all playlists (local checks only)
-    #[arg(long)]
-    check: bool,
-    /// Also check YouTube availability (slow, uses API quota)
-    #[arg(long)]
-    check_api: bool,
+    Hashes,
+    /// Build playlists from Hitster's set database
+    Spotify,
 }
 
 #[tokio::main]
@@ -74,7 +81,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         output_folder = args.input_folder.clone();
     }
 
-    if args.spotify {
+    if let Command::Spotify = args.command {
         let spotify = spotify::Spotify::from_json(&"spotify.json");
         spotify.create_files();
         return Ok(());
@@ -89,8 +96,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .collect()
     };
 
-    if args.check {
-        let (reports, duplicates) = check_all(&sets, &args.input_folder, &args.country, args.check_api).await;
+    if let Command::Check { api, country } = &args.command {
+        let (reports, duplicates) = check_all(&sets, &args.input_folder, &country.country, *api).await;
         let mut total_ok = 0;
         let mut total_fail = 0;
         for report in &reports {
@@ -128,7 +135,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
 
-    if args.validate {
+    if let Command::Validate = args.command {
         sets.clone()
             .into_par_iter()
             .for_each(|record| {
@@ -147,12 +154,18 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 }
             });
     }
-    if args.generate {
+    if let Command::Hashes = args.command {
         sets.clone()
             .into_par_iter()
             .for_each(|record| generate_hashes(&record.file, &args.input_folder, &output_folder));
     }
-    if args.metadata || args.availability || args.update_urls {
+    let (metadata, update_urls, country) = match &args.command {
+        Command::Metadata => (true, false, None),
+        Command::Availability(c) => (false, false, Some(&c.country)),
+        Command::UpdateUrls(c) => (false, true, Some(&c.country)),
+        _ => (false, false, None),
+    };
+    if metadata || country.is_some() {
         let checker = Checker::new();
         for set in sets {
             info!("Checking: {}", set.file);
@@ -167,25 +180,25 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 error_count.fetch_add(1, Ordering::SeqCst);
             }
 
-            if args.metadata {
+            if metadata {
                 let n = checker.update_metadata(&mut parsed.songs).await?;
                 info!("Updated metadata for {n} songs");
                 parsed.write_songs_csv(&output_folder)?;
             }
 
-            if args.availability || args.update_urls {
-                let blocked = parsed.check_availability(&args.country).await.unwrap();
+            if let Some(country) = country {
+                let blocked = parsed.check_availability(country).await.unwrap();
 
                 for i in blocked {
                     let song = &mut parsed.songs[i];
 
                     info!(
                         "BLOCKED in {}: {} - {} ({})",
-                        args.country, song.artist, song.title, song.url
+                        country, song.artist, song.title, song.url
                     );
 
                     error_count.fetch_add(1, Ordering::SeqCst);
-                    if args.update_urls {
+                    if update_urls {
                         checker.update_song_url(song).await?;
                         info!("New Url: {}", song.url);
                     }
