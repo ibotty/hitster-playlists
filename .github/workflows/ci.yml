@@ -1,4 +1,4 @@
-name: Rust CI
+name: Validate Playlists
 
 on:
   push:
@@ -9,71 +9,116 @@ on:
     - cron: "0 0 * * 0"
   workflow_dispatch:
 
+# The checker binary is stored on ghcr.io as a one-file image, tagged by a hash of its sources.
 jobs:
-  check:
-    name: Validate Playlists
+  find:
+    name: Find Checker
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     permissions:
       contents: read
-      packages: write
-    env:
-      # Pull requests from forks get a read-only token: they build without storing.
-      CAN_PUSH: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+      packages: read
+    outputs:
+      image: ${{ steps.image.outputs.image }}
+      found: ${{ steps.stored.outputs.found }}
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      # The checker binary is stored on ghcr.io as a one-file image, tagged by a hash of its sources.
       - name: Image name
+        id: image
         env:
           SRC_HASH: ${{ hashFiles('src/**', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml') }}
-        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/checker:${RUNNER_OS,,}-${RUNNER_ARCH,,}-$SRC_HASH" >> "$GITHUB_ENV"
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}/checker:${RUNNER_OS,,}-${RUNNER_ARCH,,}-$SRC_HASH" >> "$GITHUB_OUTPUT"
 
       - name: Log in to ghcr.io
         env:
           TOKEN: ${{ github.token }}
         run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
 
-      - name: Reuse the stored checker
+      - name: Look for the stored checker
         id: stored
+        env:
+          IMAGE: ${{ steps.image.outputs.image }}
         run: |
-          if docker pull -q "$IMAGE"; then
-            mkdir -p dist
-            docker cp "$(docker create "$IMAGE" -)":/checker dist/checker
+          if docker manifest inspect "$IMAGE" > /dev/null; then
             echo found=true >> "$GITHUB_OUTPUT"
           fi
 
+  build:
+    name: Build Checker
+    needs: find
+    if: needs.find.outputs.found != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ${{ needs.find.outputs.image }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
       - name: Install the Rust toolchain
-        if: steps.stored.outputs.found != 'true'
         run: rustup toolchain install
 
       - name: Setup Rust Cache
-        if: steps.stored.outputs.found != 'true'
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
-      - name: Build the checker
-        if: steps.stored.outputs.found != 'true'
+      - name: Build
         run: |
           cargo build --release --locked
           install -D target/release/songseeker-hitster-playlists dist/checker
 
+      - name: Log in to ghcr.io
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      # No provenance attestation: the image is then a single manifest. ghcr.io denied the push of the extra ones.
       - name: Store the checker
-        if: steps.stored.outputs.found != 'true' && env.CAN_PUSH == 'true'
         run: |
-          printf 'FROM scratch\nCOPY checker /checker\n' | docker build -q -t "$IMAGE" -f - dist
+          printf 'FROM scratch\nCOPY checker /checker\n' | docker build -q --provenance=false -t "$IMAGE" -f - dist
           docker push -q "$IMAGE"
 
       - name: Delete old stored checkers
-        if: steps.stored.outputs.found != 'true' && env.CAN_PUSH == 'true'
         uses: actions/delete-package-versions@e5bc658cc4c965c472efe991f8beea3981499c55 # v5.0.0
         with:
           package-name: ${{ github.event.repository.name }}/checker
           package-type: container
           min-versions-to-keep: 3
 
+  validate:
+    name: Validate Playlists
+    needs: [find, build]
+    # also when the build was skipped
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    env:
+      IMAGE: ${{ needs.find.outputs.image }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Log in to ghcr.io
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Fetch the checker
+        run: |
+          docker pull -q "$IMAGE"
+          docker cp "$(docker create "$IMAGE" -)":/checker checker
+
       - name: Playlist Check
         env:
           API_KEY: ${{ secrets.API_KEY }}
-        run: dist/checker --validate --availability
+        run: ./checker --validate --availability
