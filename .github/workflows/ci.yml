@@ -23,7 +23,7 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # The checker binary is stored on ghcr.io as a one-file image, tagged by a hash of its sources.
       - name: Image name
@@ -51,7 +51,7 @@ jobs:
 
       - name: Setup Rust Cache
         if: steps.stored.outputs.found != 'true'
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Build the checker
         if: steps.stored.outputs.found != 'true'
@@ -67,7 +67,7 @@ jobs:
 
       - name: Delete old stored checkers
         if: steps.stored.outputs.found != 'true' && env.CAN_PUSH == 'true'
-        uses: actions/delete-package-versions@v5
+        uses: actions/delete-package-versions@e5bc658cc4c965c472efe991f8beea3981499c55 # v5.0.0
         with:
           package-name: ${{ github.event.repository.name }}/checker
           package-type: container
