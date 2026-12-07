@@ -43,6 +43,8 @@ To run the scripts or update the data yourself, you need your own **YouTube API 
 
 `tracks` and `videos` only look up what is missing in their output file and append to it. `--all` redoes everything and rewrites the file; `--limit <n>` stops after n lookups.
 
+The steps of an update are in [docs/update-dataset.md](docs/update-dataset.md).
+
 ## Content
 The data includes all German Hitster cards from the original game, the [official Hitster website](https://hitstergame.com/de-de/), and the public playlist on [Spotify: Hitster - Deutsch](https://open.spotify.com/playlist/26zIHVncgI9HmHlgYWwnDi).
 
