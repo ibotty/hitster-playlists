@@ -346,7 +346,13 @@ impl Spotify {
 
          */
         let mut wtr = csv::Writer::from_path("playlists.csv").unwrap();
-        self.gamesets.iter().filter(|gameset| !gameset.gameset_data.cards.is_empty()).for_each(|gameset| {
+        self.gamesets
+            .iter()
+            .filter(|gameset| {
+                let data = &gameset.gameset_data;
+                !data.cards.is_empty() && !data.gameset_name.contains("TESTING")
+            })
+            .for_each(|gameset| {
             let country_code = gameset.gameset_data.guess_country_code();
             let sku = &gameset.sku;
             let filename;
