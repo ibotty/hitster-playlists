@@ -1,7 +1,6 @@
-use crate::checker::Checker;
 use crate::csv_parser::read_csv;
 use crate::song::Song;
-use log::{debug, error};
+use log::{debug, error, info};
 use rand::RngExt;
 use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 use reqwest::Client;
@@ -11,35 +10,11 @@ use serde::Serialize;
 use serde_json::Value;
 use std::collections::HashMap;
 use std::collections::HashSet;
-use std::fmt::format;
-use std::fs::OpenOptions;
-use std::io::BufRead;
-use std::io::Write;
+use std::fs::{File, OpenOptions};
+use std::io::{BufRead, BufReader, Write};
 use std::process::Command;
 use std::str::FromStr;
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::time;
-use std::{
-    fs::File,
-    io::BufReader,
-    sync::Arc,
-    thread,
-    time::{Duration, Instant},
-};
-#[derive(Debug, serde::Deserialize, Serialize)]
-struct VideoResult {
-    id: String,
-    title: String,
-    url: String,
-}
-
-#[derive(Debug, serde::Deserialize, serde::Serialize)]
-pub struct ExtendedVideoResult {
-    #[serde(flatten)]
-    pub video: VideoResult,
-
-    pub spotify_id: String,
-}
+use std::{thread, time::Duration};
 
 #[derive(Debug, serde::Deserialize, Serialize)]
 pub struct Spotify {
@@ -91,12 +66,6 @@ pub struct PlaylistInfo {
     pub gameset_name: String,
     #[serde(rename = "File")]
     pub filename: String,
-}
-#[derive(Debug, Deserialize)]
-struct ErrorLog {
-    spotify_id: String,
-    error: String,
-    output: String,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -204,387 +173,131 @@ impl Spotify {
             }
         }
     }
-    pub fn create_files(&self) {
-        let request_count = Arc::new(AtomicUsize::new(0));
-        let request_count_thread = Arc::clone(&request_count);
-        let start_time = Instant::now();
-        // Spawne Logger-Thread für RPS
-        /*
-               thread::spawn(move || {
-                   let mut last = Instant::now();
-                   let mut last_count = 0;
-                   loop {
-                       thread::sleep(Duration::from_secs(1));
-                       let total = request_count_thread.load(Ordering::Relaxed);
-                       let now = Instant::now();
-                       let rps = total - last_count;
-                       println!(">>> Requests/Sekunde: {}", rps);
-                       last_count = total;
-                       last = now;
-                   }
-               });
-        */
+}
 
-        let all_cards: Vec<Card> = read_csv("all_songs.csv").unwrap();
+fn read_videos() -> HashMap<String, FinalVideoResult> {
+    let Ok(file) = File::open("songs.jsonl") else {
+        return HashMap::new();
+    };
+    BufReader::new(file)
+        .lines()
+        .map_while(Result::ok)
+        .filter_map(|line| serde_json::from_str::<FinalVideoResult>(&line).ok())
+        .map(|video| (video.spotify_id.clone(), video))
+        .collect()
+}
 
-        let all_card_map: HashMap<String, Card> = all_cards
-            .clone()
+fn playlist_name(gameset: &SpotifyGameset) -> String {
+    let country_code = gameset.gameset_data.guess_country_code();
+    if gameset.gameset_data.gameset_name == "Hitster Original" {
+        format!("hitster-{}.csv", country_code)
+    } else {
+        format!("hitster-{}-{}.csv", country_code, gameset.sku)
+    }
+}
+
+impl Spotify {
+    /// Look up title, artist, ISRC and year of every track and write `all_songs.csv`.
+    pub async fn tracks(&self) {
+        let client = Client::new();
+        let mut seen = HashSet::new();
+        let mut wtr = csv::Writer::from_path("all_songs.csv").unwrap();
+        for card in self.gamesets.iter().flat_map(|g| &g.gameset_data.cards) {
+            if !seen.insert(&card.Spotify) {
+                continue;
+            }
+            match fetch_api_response(&client, &card.Spotify).await {
+                Some(api) => wtr
+                    .serialize(Card {
+                        spotify_id: api.spotify_id,
+                        title: api.title,
+                        artist: api.artist,
+                        isrc: api.isrc,
+                        release_year: api.release_year,
+                        CardNumber: card.CardNumber,
+                    })
+                    .unwrap(),
+                None => error!("API request failed for ID {}", card.Spotify),
+            }
+        }
+        wtr.flush().unwrap();
+    }
+
+    /// Search a YouTube video by ISRC for every row of `all_songs.csv`.
+    pub fn videos(&self) {
+        let cards: Vec<Card> = read_csv("all_songs.csv").unwrap();
+        let open = |name| OpenOptions::new().create(true).append(true).open(name).unwrap();
+        let mut output_file = open("songs.jsonl");
+        let mut error_file = open("errors.jsonl");
+        let mut rng = rand::rng();
+        for card in cards {
+            info!("{} - {} - {}", card.spotify_id, card.artist, card.title);
+            match search_youtube(&card) {
+                Some(video) => {
+                    writeln!(output_file, "{}", serde_json::to_string(&video).unwrap()).unwrap()
+                }
+                None => {
+                    error!("No result for {}", card.spotify_id);
+                    let entry = serde_json::json!({
+                        "spotify_id": card.spotify_id,
+                        "title": card.title,
+                        "error": "No result or yt-dlp failed",
+                    });
+                    writeln!(error_file, "{entry}").unwrap();
+                }
+            }
+            // YouTube dislikes quick successive requests.
+            thread::sleep(Duration::from_millis(rng.random_range(1500..3500)));
+        }
+    }
+
+    /// Write one playlist per set into `output/`.
+    pub fn playlists(&self) {
+        let all_card_map: HashMap<String, Card> = read_csv::<Card>("all_songs.csv")
+            .unwrap()
             .into_iter()
             .map(|card| (card.spotify_id.clone(), card))
             .collect();
-        let mut cards_url = HashMap::new();
-        if let Ok(file) = File::open("songs.jsonl") {
-            let reader = BufReader::new(file);
-            for line in reader.lines().flatten() {
-                if let Ok(song) = serde_json::from_str::<FinalVideoResult>(&line) {
-                    cards_url.insert(song.spotify_id.clone(), song);
-                }
-            }
-        }
+        let videos = read_videos();
 
         self.gamesets.par_iter().for_each(|gameset| {
-            let country_code = gameset.gameset_data.guess_country_code();
-            let sku = &gameset.sku;
-            let filename;
-            if gameset.gameset_data.gameset_name == "Hitster Original" {
-                filename = format!("output/hitster-{}.csv", country_code);
-            } else {
-                filename = format!("output/hitster-{}-{}.csv", country_code, sku);
-            }
-            println!("Generierter Dateiname: {}", filename);
-            // Ergebnis: hitster-hu-aaae0013.csv
+            let filename = format!("output/{}", playlist_name(gameset));
+            debug!("Writing {}", filename);
             let mut wtr = csv::Writer::from_path(filename).unwrap();
-            let cards: Vec<Song> = gameset
-                .gameset_data
-                .cards
-                .par_iter()
-                .filter_map(|card| {
-                    let urls = cards_url.get(&card.Spotify);
-                    let song = all_card_map.get(&card.Spotify);
-                    if let (Some(urls), Some(song)) = (urls, song) {
-                        Some(Song {
-                            number: card.CardNumber,
-                            title: song.title.clone(),
-                            artist: song.artist.clone(),
-                            year: song.release_year.unwrap_or(6666),
-                            url: urls.url.clone(),
-                            hashed: "".to_string(),
-                            youtube_title: urls.title.clone(),
-                        })
-                    } else {
-                        None
-                    }
+            let cards = gameset.gameset_data.cards.iter().filter_map(|card| {
+                let video = videos.get(&card.Spotify)?;
+                let song = all_card_map.get(&card.Spotify)?;
+                Some(Song {
+                    number: card.CardNumber,
+                    title: song.title.clone(),
+                    artist: song.artist.clone(),
+                    year: song.release_year.unwrap_or(6666),
+                    url: video.url.clone(),
+                    hashed: "".to_string(),
+                    youtube_title: video.title.clone(),
                 })
-                .collect();
-            /* let client = reqwest::blocking::Client::builder()
-                .pool_max_idle_per_host(5000)
-                .build()
-                .unwrap();
-            let cards: Vec<Card> = gameset
-                .gameset_data
-                .cards
-                .par_iter()
-                .filter_map(|card| {
-                    let api_response = fetch_api_response(&client, &card.Spotify);
-                    request_count.fetch_add(1, Ordering::Relaxed);
-                    match api_response {
-                        Some(api_data) => Some(Card {
-                            spotify_id: api_data.spotify_id,
-                            title: api_data.title,
-                            artist: api_data.artist,
-                            isrc: api_data.isrc,
-                            release_year: api_data.release_year,
-                            CardNumber: card.CardNumber.clone(),
-                        }),
-                        None => {
-                            error!(
-                                "API request failed for ID {}: {}",
-                                card.Spotify, card.CardNumber
-                            );
-                            None
-                        }
-                    }
-                })
-                .collect();
-                */
-            for card in &cards {
-                wtr.serialize(card).unwrap();
+            });
+            for song in cards {
+                wtr.serialize(song).unwrap();
             }
-
             wtr.flush().unwrap();
         });
-        /*
+    }
 
-        let duration = start_time.elapsed();
-        println!("---");
-        println!("Fertig! Gesamtdauer: {:.2?}", duration);
-        println!(
-            "Gesamtanzahl Requests: {}",
-            request_count.load(Ordering::Relaxed)
-        );
-        println!("---");
-        let mut cards = HashMap::new();
-        self.gamesets.iter().for_each(|gameset| {
-            let country_code = gameset.gameset_data.guess_country_code();
-            let sku = &gameset.sku;
-            let filename = format!("output/hitster-{}-{}.csv", country_code, sku);
-            let records: Vec<Option<Card>> = read_csv(&filename).unwrap_or_else(|e| {
-                error!("Error while reading File '{}': {}", filename, e);
-                Vec::new()
-            });
-            for record in records.into_iter().flatten() {
-                cards.insert(record.spotify_id.clone(), record);
-            }
-        });
-        println!("{}", cards.len());
-
-        let mut wtr = csv::Writer::from_path("all_songs.csv").unwrap();
-        cards.iter().for_each(|(_spotify_id, card)| {
-            let _ = wtr.serialize(card);
-        });
-        wtr.flush().unwrap();
-
-         */
+    /// Write the set list to `playlists.csv`.
+    pub fn sets(&self) {
         let mut wtr = csv::Writer::from_path("playlists.csv").unwrap();
-        self.gamesets
-            .iter()
-            .filter(|gameset| {
-                let data = &gameset.gameset_data;
-                !data.cards.is_empty() && !data.gameset_name.contains("TESTING")
-            })
-            .for_each(|gameset| {
-            let country_code = gameset.gameset_data.guess_country_code();
-            let sku = &gameset.sku;
-            let filename;
-            println!("{}", gameset.gameset_data.gameset_name);
-            if gameset.gameset_data.gameset_name == "Hitster Original" {
-                filename = format!("hitster-{}.csv", country_code);
-            } else {
-                filename = format!("hitster-{}-{}.csv", country_code, sku);
-            }
-            let _ = wtr.serialize(PlaylistInfo {
+        for gameset in self.gamesets.iter().filter(|gameset| {
+            let data = &gameset.gameset_data;
+            !data.cards.is_empty() && !data.gameset_name.contains("TESTING")
+        }) {
+            wtr.serialize(PlaylistInfo {
                 gameset_name: gameset.gameset_data.gameset_name.clone(),
-                filename,
-            });
-            wtr.flush().unwrap();
-        });
-        /*
-        let cards: Vec<Card> = read_csv("all_songs.csv").unwrap();
-
-        let mut error_file = OpenOptions::new()
-            .create(true)
-            .append(true)
-            .open("errors.jsonl") // JSONL ist super für spätere Auswertungen
+                filename: playlist_name(gameset),
+            })
             .unwrap();
-        let mut file = OpenOptions::new()
-            .create(true)
-            .append(true)
-            .open("songs.jsonl")
-            .unwrap();
-        let mut rng = rand::rng();
-        cards.iter().for_each(|card| {
-            let output = Command::new("yt-dlp")
-                .arg(format!("ytsearch1:\"{}\"", card.isrc))
-                .arg("--flat-playlist")
-                .arg("--print")
-                .arg(r#"{"id": "%(id)s", "title": "%(title)s", "url": "%(url)s"}"#)
-                .arg("--no-warnings")
-                .output()
-                .expect("Fehler beim Ausführen von yt-dlp");
-
-            if output.status.success() {
-                let stdout_str = String::from_utf8_lossy(&output.stdout);
-
-                match serde_json::from_str::<VideoResult>(&stdout_str) {
-                    Ok(video) => {
-                        println!("Titel: {}", video.title);
-                        let json_string = serde_json::to_string(&ExtendedVideoResult {
-                            video,
-                            spotify_id: card.spotify_id.clone(),
-                        })
-                        .unwrap();
-                        file.write_all(json_string.as_bytes()).unwrap();
-                        file.write_all(b"\n").unwrap(); // Zeilenumbruch für Lesbarkeit
-                    }
-                    Err(e) => {
-                        eprintln!("Fehler beim Parsen des JSON: {} - {}", e, stdout_str);
-
-                        let error_msg = format!(
-                                        "{{\"spotify_id\": \"{}\", \"error\": \"Parse Error: {}\", \"output\": {:?}}}\n",
-                                        card.spotify_id, e, stdout_str
-                                    );
-                        error_file.write_all(error_msg.as_bytes()).unwrap();
-                        error!("JSON Parse Error für {}: {}", card.spotify_id, e);
-                    }
-                }
-            } else {
-                let stderr = String::from_utf8_lossy(&output.stderr);
-                eprintln!("yt-dlp Fehler: {}", stderr);
-
-            }
-            let wait_time: u64 = rng.random_range(1500..4000);
-
-            println!("Warte {}ms bis zum nächsten Aufruf...", wait_time);
-            thread::sleep(Duration::from_millis(wait_time));
-        });
-        */
-
-        /*
-        let mut output_file = OpenOptions::new()
-            .create(true)
-            .append(true)
-            .open("songs.jsonl")
-            .unwrap();
-
-        let mut error_file = OpenOptions::new()
-            .create(true)
-            .append(true)
-            .open("errors.jsonl")
-            .unwrap();
-
-        let mut rng = rand::rng();
-        for card in all_cards {
-            if !cards.contains_key(&card.spotify_id) {
-                println!(
-                    "{} - {} - {} - {}",
-                    card.spotify_id, card.artist, card.isrc, card.title
-                );
-
-                match search_youtube(&card) {
-                    Some(video_result) => {
-                        // Erfolg: Als JSON-Zeile speichern
-                        let json_line = serde_json::to_string(&video_result).unwrap();
-                        if let Err(e) = writeln!(output_file, "{}", json_line) {
-                            eprintln!("Schreibfehler in songs.jsonl: {}", e);
-                        }
-                        println!("  ✅ Gefunden: {}", video_result.title);
-                    }
-                    None => {
-                        // Fehler: In die Error-Datei schreiben für späteren Re-run
-                        let error_entry = format!(
-                            "{{\"spotify_id\": \"{}\", \"title\": \"{}\", \"error\": \"No result or yt-dlp failed\"}}\n",
-                            card.spotify_id, card.title
-                        );
-                        let _ = error_file.write_all(error_entry.as_bytes());
-                        eprintln!("  ❌ Kein Ergebnis für {}", card.spotify_id);
-                    }
-                }
-
-                // 4. Rate-Limiting (WICHTIG!)
-                // YouTube mag zu viele schnelle Anfragen nicht.
-                let wait_ms = rng.random_range(1500..3500);
-                thread::sleep(Duration::from_millis(wait_ms));
-            }
         }
-
-               let mut processed_ids = HashSet::new();
-               let mut output_file = OpenOptions::new()
-                   .create(true)
-                   .append(true)
-                   .open("songs.jsonl")
-                   .unwrap();
-               let mut error_file = OpenOptions::new()
-                   .create(true)
-                   .append(true)
-                   .open("errors.jsonl") // JSONL ist super für spätere Auswertungen
-                   .unwrap();
-
-               let mut rng = rand::rng();
-               // --- 2. Fehler einlesen und ggf. reparieren ---
-               if let Ok(file) = File::open("errors.jsonl") {
-                   let reader = BufReader::new(file);
-                   for line in reader.lines().flatten() {
-                       if let Ok(err_log) = serde_json::from_str::<ErrorLog>(&line) {
-                           processed_ids.insert(err_log.spotify_id.clone());
-
-                           if !err_log.output.is_empty() {
-                               /* let raw_output = err_log.output.trim();
-
-                               // 1. Attempt standard parse
-                               match serde_json::from_str::<FinalVideoResult>(raw_output) {
-                                   Ok(v) => println!("Success: {}", v.title),
-                                   Err(_) => {
-                                       // 2. Fallback: Try to fix escaped quotes in the title
-                                       // This regex looks for quotes inside the "title": "..." block
-                                       // and attempts a naive fix, or you can use a more surgical replacement:
-                                       let fixed_output = fix_json_quotes(raw_output);
-
-                                       match serde_json::from_str::<VideoResult>(&fixed_output) {
-                                           Ok(v) => {
-                                               let json_string =
-                                                   serde_json::to_string(&ExtendedVideoResult {
-                                                       video: v,
-                                                       spotify_id: err_log.spotify_id.clone(),
-                                                   })
-                                                   .unwrap();
-                                               output_file.write_all(json_string.as_bytes()).unwrap();
-                                               output_file.write_all(b"\n").unwrap(); // Zeilenumbruch für Lesbarkeit
-                                           }
-                                           Err(e) => {
-                                               eprintln!("Still bad for {}: {}", err_log.spotify_id, e);
-                                               println!("Raw: {}", raw_output);
-                                           }
-                                       }
-                                   }
-                               }*/
-                           } /*else {
-                               if let Some(card) = card_map.get(&err_log.spotify_id) {
-                                   println!("Gefunden: {} von {}", card.title, card.artist);
-
-                                   let output = Command::new("yt-dlp")
-                                       .arg(format!("ytsearch1: {} {} ", card.title, card.artist))
-                                       .arg("--flat-playlist")
-                                       .arg("--print")
-                                       .arg(r#"{"id": "%(id)s", "title": "%(title)s", "url": "%(url)s"}"#)
-                                       .arg("--no-warnings")
-                                       .output()
-                                       .expect("Fehler beim Ausführen von yt-dlp");
-
-                                   if output.status.success() {
-                                       let stdout_str = String::from_utf8_lossy(&output.stdout);
-
-                                       match serde_json::from_str::<VideoResult>(&stdout_str) {
-                                           Ok(video) => {
-                                               println!("Titel: {}", video.title);
-                                               let json_string =
-                                                   serde_json::to_string(&ExtendedVideoResult {
-                                                       video,
-                                                       spotify_id: card.spotify_id.clone(),
-                                                   })
-                                                   .unwrap();
-                                               output_file.write_all(json_string.as_bytes()).unwrap();
-                                               output_file.write_all(b"\n").unwrap(); // Zeilenumbruch für Lesbarkeit
-                                           }
-                                           Err(e) => {
-                                               eprintln!(
-                                                   "Fehler beim Parsen des JSON: {} - {}",
-                                                   e, stdout_str
-                                               );
-
-                                               let error_msg = format!(
-                                                   "{{\"spotify_id\": \"{}\", \"error\": \"Parse Error: {}\", \"output\": {:?}}}\n",
-                                                   card.spotify_id, e, stdout_str
-                                               );
-                                               error_file.write_all(error_msg.as_bytes()).unwrap();
-                                               error!("JSON Parse Error für {}: {}", card.spotify_id, e);
-                                           }
-                                       }
-                                   } else {
-                                       let stderr = String::from_utf8_lossy(&output.stderr);
-                                       eprintln!("yt-dlp Fehler: {}", stderr);
-                                   }
-                                   let wait_time: u64 = rng.random_range(1500..4000);
-
-                                   println!("Warte {}ms bis zum nächsten Aufruf...", wait_time);
-                                   thread::sleep(Duration::from_millis(wait_time));
-                               } else {
-                                   println!("ID nicht in der Map enthalten.");
-                               }
-                           }*/
-                       }
-                   }
-               }
-        */
+        wtr.flush().unwrap();
     }
 }
 pub fn search_youtube(card: &Card) -> Option<FinalVideoResult> {
@@ -644,16 +357,18 @@ fn fix_json_quotes(input: &str) -> String {
     }
     input.to_string()
 }
-fn fetch_api_response(client: &reqwest::blocking::Client, spotify_id: &str) -> Option<APIResponse> {
+async fn fetch_api_response(client: &Client, spotify_id: &str) -> Option<APIResponse> {
     let url = format!("https://sp-api.dominikstahl.dev/api/isrc/{}", spotify_id);
     let json: Value = client
         .get(&url)
         .timeout(std::time::Duration::from_secs(5))
         .send()
+        .await
         .ok()?
         .error_for_status()
         .ok()?
         .json()
+        .await
         .ok()?;
 
     Some(APIResponse {

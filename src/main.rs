@@ -64,7 +64,25 @@ enum Command {
     /// Generate Hashes
     Hashes,
     /// Build playlists from Hitster's set database
-    Spotify,
+    Spotify {
+        /// Hitster's set database
+        #[arg(long, default_value = "spotify.json", global = true)]
+        database: String,
+        #[command(subcommand)]
+        command: SpotifyCommand,
+    },
+}
+
+#[derive(Subcommand, Debug)]
+enum SpotifyCommand {
+    /// Look up title, artist, ISRC and year of the tracks (all_songs.csv)
+    Tracks,
+    /// Search a YouTube video by ISRC (songs.jsonl, errors.jsonl)
+    Videos,
+    /// Write one playlist per set into output/
+    Playlists,
+    /// Write the set list (playlists.csv)
+    Sets,
 }
 
 #[tokio::main]
@@ -81,9 +99,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         output_folder = args.input_folder.clone();
     }
 
-    if let Command::Spotify = args.command {
-        let spotify = spotify::Spotify::from_json(&"spotify.json");
-        spotify.create_files();
+    if let Command::Spotify { database, command } = &args.command {
+        let spotify = spotify::Spotify::from_json(database);
+        match command {
+            SpotifyCommand::Tracks => spotify.tracks().await,
+            SpotifyCommand::Videos => spotify.videos(),
+            SpotifyCommand::Playlists => spotify.playlists(),
+            SpotifyCommand::Sets => spotify.sets(),
+        }
         return Ok(());
     }
 
