@@ -1,4 +1,4 @@
-use crate::csv_parser::{self, read_csv, write_csv};
+use crate::csv_parser::{read_csv, write_csv};
 use crate::record::Record;
 use crate::song::Song;
 use log::debug;
@@ -248,13 +248,13 @@ pub async fn check_all(
             let path = format!("{}/{}", folder.trim_end_matches('/'), report.file);
             let songs: Vec<Song> = read_csv(&path).unwrap_or_default();
             for song in &songs {
-                if let Some(id) = song.get_yt_id() {
-                    if unavailable.contains_key(&id) {
-                        report.issues.push(Issue::InvalidUrl(format!(
-                            "unavailable in {}: {}",
-                            country, song.url
-                        )));
-                    }
+                if let Some(id) = song.get_yt_id()
+                    && unavailable.contains_key(&id)
+                {
+                    report.issues.push(Issue::InvalidUrl(format!(
+                        "unavailable in {}: {}",
+                        country, song.url
+                    )));
                 }
             }
         }
@@ -325,24 +325,24 @@ impl Checker {
             .map(|item| {
                 let mut is_available = true;
 
-                if let Some(details) = &item.content_details {
-                    if let Some(restriction) = &details.region_restriction {
-                        if let Some(blocked) = &restriction.blocked {
-                            if blocked.contains(&country_code.to_string()) {
-                                is_available = false;
-                            }
-                        }
-                        if let Some(allowed) = &restriction.allowed {
-                            if !allowed.contains(&country_code.to_string()) {
-                                is_available = false;
-                            }
-                        }
+                if let Some(details) = &item.content_details
+                    && let Some(restriction) = &details.region_restriction
+                {
+                    if let Some(blocked) = &restriction.blocked
+                        && blocked.contains(&country_code.to_string())
+                    {
+                        is_available = false;
+                    }
+                    if let Some(allowed) = &restriction.allowed
+                        && !allowed.contains(&country_code.to_string())
+                    {
+                        is_available = false;
+                    }
 
-                        if let Some(status) = &item.status {
-                            if !status.embeddable || status.upload_status != "processed" {
-                                is_available = false;
-                            }
-                        }
+                    if let Some(status) = &item.status
+                        && (!status.embeddable || status.upload_status != "processed")
+                    {
+                        is_available = false;
                     }
                 }
 
@@ -359,7 +359,7 @@ impl Checker {
 
         let url = match reqwest::Url::parse_with_params(
             "https://www.googleapis.com/youtube/v3/search",
-            &[
+            [
                 ("part", "snippet"),
                 ("type", "video"),
                 ("maxResults", "1"),
@@ -420,7 +420,7 @@ impl Checker {
 
             let url = reqwest::Url::parse_with_params(
                 "https://www.googleapis.com/youtube/v3/videos",
-                &[
+                [
                     ("part", "snippet"),
                     ("id", ids_param.as_str()),
                     ("key", self.api_key.as_str()),

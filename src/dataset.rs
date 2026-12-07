@@ -35,11 +35,12 @@ pub struct GamesetData {
     pub cards: Vec<GamesetCard>,
 }
 #[derive(Debug, serde::Deserialize, Serialize)]
+#[serde(rename_all = "PascalCase")]
 pub struct GamesetCard {
     #[serde(deserialize_with = "deserialize_number_from_string")]
-    pub CardNumber: u32,
-    pub Spotify: String,
-    pub ArtistType: Option<String>,
+    pub card_number: u32,
+    pub spotify: String,
+    pub artist_type: Option<String>,
 }
 
 #[derive(Debug, serde::Deserialize, serde::Serialize)]
@@ -57,7 +58,8 @@ pub struct Card {
     pub artist: String,
     pub isrc: String,
     pub release_year: Option<u16>,
-    pub CardNumber: u32,
+    #[serde(rename = "CardNumber")]
+    pub card_number: u32,
 }
 
 #[derive(Debug, serde::Deserialize, Serialize)]
@@ -224,11 +226,11 @@ impl Dataset {
             .gamesets
             .iter()
             .flat_map(|g| &g.gameset_data.cards)
-            .filter(|card| seen.insert(&card.Spotify))
+            .filter(|card| seen.insert(&card.spotify))
             .collect();
         let unknown: Vec<_> = unique
             .iter()
-            .filter(|card| !known.contains(&card.Spotify))
+            .filter(|card| !known.contains(&card.spotify))
             .collect();
         let todo = &unknown[..unknown.len().min(limit.unwrap_or(usize::MAX))];
         info!(
@@ -246,11 +248,11 @@ impl Dataset {
         let client = Client::new();
         let mut failed = 0;
         for card in todo {
-            let result = match fetch_api_response(&client, &card.Spotify).await {
+            let result = match fetch_api_response(&client, &card.spotify).await {
                 Ok(api) => Ok(api),
                 Err(e) => {
-                    warn!("{}: {e}, trying Spotify's embed page and Deezer", card.Spotify);
-                    fetch_fallback(&client, &card.Spotify).await
+                    warn!("{}: {e}, trying Spotify's embed page and Deezer", card.spotify);
+                    fetch_fallback(&client, &card.spotify).await
                 }
             };
             match result {
@@ -261,12 +263,12 @@ impl Dataset {
                         artist: api.artist,
                         isrc: api.isrc,
                         release_year: api.release_year,
-                        CardNumber: card.CardNumber,
+                        card_number: card.card_number,
                     })
                     .unwrap(),
                 Err(e) => {
                     failed += 1;
-                    error!("Lookup failed for ID {}: {e}", card.Spotify);
+                    error!("Lookup failed for ID {}: {e}", card.spotify);
                 }
             }
             // per row, so an interrupted run leaves no partial row
@@ -343,10 +345,10 @@ impl Dataset {
             debug!("Writing {}", filename);
             let mut wtr = csv::Writer::from_path(filename).unwrap();
             let cards = gameset.gameset_data.cards.iter().filter_map(|card| {
-                let video = videos.get(&card.Spotify)?;
-                let song = all_card_map.get(&card.Spotify)?;
+                let video = videos.get(&card.spotify)?;
+                let song = all_card_map.get(&card.spotify)?;
                 Some(Song {
-                    number: card.CardNumber,
+                    number: card.card_number,
                     title: song.title.clone(),
                     artist: song.artist.clone(),
                     year: song.release_year.unwrap_or(6666),
@@ -518,7 +520,7 @@ async fn fetch_fallback(
     let hits: Value = client
         .get(reqwest::Url::parse_with_params(
             "https://api.deezer.com/search",
-            &[("q", format!("{} {title}", artists.join(" ")).as_str()), ("limit", "5")],
+            [("q", format!("{} {title}", artists.join(" ")).as_str()), ("limit", "5")],
         )?)
         .send()
         .await?

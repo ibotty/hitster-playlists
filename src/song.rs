@@ -48,7 +48,7 @@ impl Song {
         .ok()?;
 
         let id_only = Regex::new(r"^[A-Za-z0-9_-]{11}$").ok()?;
-        if id_only.is_match(&self.url.trim()) {
+        if id_only.is_match(self.url.trim()) {
             return Some(self.url.trim().to_string());
         }
 

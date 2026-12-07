@@ -64,7 +64,7 @@ impl ParsedRecord {
             .into_par_iter()
             .for_each(|record| {
                 let id = record.get_yt_id();
-                if let None = id {
+                if id.is_none() {
                     error!(
                         "File: {}, Song: {}, Artist: {} failed to parse URL: {}",
                         self.file, record.title, record.artist, record.url
@@ -90,10 +90,10 @@ impl ParsedRecord {
             match checker.check_availability(id_refs, country).await {
                 Ok(results) => {
                     for (id, is_available) in results {
-                        if !is_available {
-                            if let Some(&idx) = id_to_index.get(&id) {
-                                blocked_indices.insert(idx);
-                            }
+                        if !is_available
+                            && let Some(&idx) = id_to_index.get(&id)
+                        {
+                            blocked_indices.insert(idx);
                         }
                     }
                 }
