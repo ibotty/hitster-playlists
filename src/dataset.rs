@@ -76,6 +76,9 @@ pub struct FinalVideoResult {
     pub title: String,
     pub url: String,
     pub spotify_id: String,
+    /// Set if the video may not be the song: what differs, of title, artist and length.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub maybe: Option<String>,
 }
 fn deserialize_number_from_string<'de, D>(deserializer: D) -> Result<u32, D::Error>
 where
@@ -277,9 +280,9 @@ impl Dataset {
         info!("Looked up {}, failed {failed}", todo.len() - failed);
     }
 
-    /// Search a YouTube video for rows of `all_songs.csv` missing in `songs.jsonl`: by ISRC,
-    /// without a hit by artist and title.
-    pub fn videos(&self, all: bool, limit: Option<usize>) {
+    /// Search a YouTube video for rows of `all_songs.csv` missing in `songs.jsonl`: by ISRC, and
+    /// by artist and title unless that hit has the song's title, artist and length.
+    pub async fn videos(&self, all: bool, limit: Option<usize>) {
         let cards: Vec<Card> = read_csv("all_songs.csv").unwrap();
         let known = if all { HashMap::new() } else { read_videos() };
         let unknown: Vec<&Card> = cards
@@ -297,6 +300,7 @@ impl Dataset {
         let mut output_file = open_output("songs.jsonl", all);
         let mut error_file = open_output("errors.jsonl", false);
         let mut rng = rand::rng();
+        let client = http_client();
         let mut failed = 0;
         for (i, card) in todo.iter().enumerate() {
             if i > 0 {
@@ -304,13 +308,30 @@ impl Dataset {
                 thread::sleep(Duration::from_millis(rng.random_range(1500..3500)));
             }
             info!("{} - {} - {}", card.spotify_id, card.artist, card.title);
+            let length = match embed_entity(&client, &card.spotify_id).await {
+                Ok(entity) => entity["duration"].as_u64().map(|ms| ms / 1000),
+                Err(e) => {
+                    warn!("{}: no length from Spotify's embed page: {e}", card.spotify_id);
+                    None
+                }
+            };
             let by_isrc = match card.isrc.as_str() {
                 "null" => None,
-                isrc => search_youtube(card, &format!("\"{isrc}\"")),
+                isrc => search_youtube(card, &format!("\"{isrc}\""), length),
             };
-            let video = by_isrc.or_else(|| {
-                search_youtube(card, &format!("{} {}", card.artist.replace(" - ", " "), card.title))
-            });
+            let video = match by_isrc {
+                Some(video) if video.maybe.is_none() => Some(video),
+                by_isrc => {
+                    let query = format!("{} {}", card.artist.replace(" - ", " "), card.title);
+                    match search_youtube(card, &query, length) {
+                        Some(video) if video.maybe.is_none() => Some(video),
+                        by_name => by_isrc.or(by_name),
+                    }
+                }
+            };
+            if let Some(FinalVideoResult { title, maybe: Some(maybe), .. }) = &video {
+                warn!("Maybe \"{title}\": {maybe} differs");
+            }
             match video {
                 Some(video) => {
                     writeln!(output_file, "{}", serde_json::to_string(&video).unwrap()).unwrap()
@@ -379,63 +400,69 @@ impl Dataset {
         wtr.flush().unwrap();
     }
 }
-pub fn search_youtube(card: &Card, query: &str) -> Option<FinalVideoResult> {
+/// The first YouTube search result for `query`, marked `maybe` if it differs from the song.
+fn search_youtube(card: &Card, query: &str, length: Option<u64>) -> Option<FinalVideoResult> {
     let output = Command::new("yt-dlp")
         .arg(format!("ytsearch1:{query}"))
         .arg("--flat-playlist")
         .arg("--print")
-        // Wichtig: Wir bauen das JSON-Template für yt-dlp
-        .arg(r#"{"id": "%(id)s", "title": "%(title)s", "url": "%(url)s"}"#)
+        .arg("%(.{id,title,url,channel,duration})j")
         .arg("--no-warnings")
         .output()
-        .ok()?; // Gibt None zurück, falls yt-dlp nicht gefunden wird
+        .ok()?;
+    let video: Value = serde_json::from_slice(&output.stdout).ok()?;
 
-    if output.status.success() {
-        let stdout = String::from_utf8_lossy(&output.stdout);
-        let raw_json = stdout.trim();
+    let norm = |text: &str| -> String {
+        text.to_lowercase().chars().filter(|c| c.is_alphanumeric()).collect()
+    };
+    // Spotify titles have suffixes like " - Remastered 2011" or " (feat. X)"; artists are joined by " - ".
+    let first = |text: &str| {
+        norm(text.split(" - ").next().unwrap_or_default().split(" (").next().unwrap_or_default())
+    };
+    let title = norm(video["title"].as_str()?);
+    let channel = norm(video["channel"].as_str().unwrap_or_default());
+    let artist = first(&card.artist);
+    let same_length = match (length, video["duration"].as_f64()) {
+        (Some(length), Some(duration)) => (duration - length as f64).abs() <= 10.0,
+        _ => false,
+    };
+    let differs: Vec<&str> = [
+        ("title", title.contains(&first(&card.title))),
+        ("artist", title.contains(&artist) || channel.contains(&artist)),
+        ("length", same_length),
+    ]
+    .into_iter()
+    .filter_map(|(name, same)| (!same).then_some(name))
+    .collect();
 
-        if raw_json.is_empty() {
-            return None;
-        }
-
-        // Versuche das JSON zu parsen. Falls es wegen Anführungszeichen scheitert,
-        // wenden wir die Reparatur-Logik an.
-        match serde_json::from_str::<serde_json::Value>(raw_json) {
-            Ok(val) => Some(FinalVideoResult {
-                id: val["id"].as_str()?.to_string(),
-                title: val["title"].as_str()?.to_string(),
-                url: val["url"].as_str()?.to_string(),
-                spotify_id: card.spotify_id.clone(),
-            }),
-            Err(_) => {
-                // Reparatur-Versuch für kaputte Titel-Quotes
-                let fixed = fix_json_quotes(raw_json);
-                let val: serde_json::Value = serde_json::from_str(&fixed).ok()?;
-                Some(FinalVideoResult {
-                    id: val["id"].as_str()?.to_string(),
-                    title: val["title"].as_str()?.to_string(),
-                    url: val["url"].as_str()?.to_string(),
-                    spotify_id: card.spotify_id.clone(),
-                })
-            }
-        }
-    } else {
-        None
-    }
+    Some(FinalVideoResult {
+        id: video["id"].as_str()?.to_string(),
+        title: video["title"].as_str()?.to_string(),
+        url: video["url"].as_str()?.to_string(),
+        spotify_id: card.spotify_id.clone(),
+        maybe: (!differs.is_empty()).then(|| differs.join(", ")),
+    })
 }
-fn fix_json_quotes(input: &str) -> String {
-    // This looks for the content between "title": " and ", "url"
-    // and escapes any double quotes found inside that specific range.
-    if let (Some(start), Some(end)) = (input.find(r#""title": ""#), input.find(r#"", "url""#)) {
-        let prefix = &input[..start + 10];
-        let middle = &input[start + 10..end];
-        let suffix = &input[end..];
 
-        let fixed_middle = middle.replace('"', "\\\"");
-        return format!("{}{}{}", prefix, fixed_middle, suffix);
-    }
-    input.to_string()
+/// A track as in Spotify's public embed page: `name`, `artists`, `releaseDate`, `duration` (ms).
+async fn embed_entity(
+    client: &Client,
+    spotify_id: &str,
+) -> Result<Value, Box<dyn std::error::Error>> {
+    let html = client
+        .get(format!("https://open.spotify.com/embed/track/{spotify_id}"))
+        .send()
+        .await?
+        .error_for_status()?
+        .text()
+        .await?;
+    let data = regex::Regex::new(r#"(?s)<script id="__NEXT_DATA__"[^>]*>(.*?)</script>"#)?
+        .captures(&html)
+        .ok_or("no data in Spotify's embed page")?;
+    let mut page: Value = serde_json::from_str(&data[1])?;
+    Ok(page["props"]["pageProps"]["state"]["data"]["entity"].take())
 }
+
 async fn fetch_api_response(
     client: &Client,
     spotify_id: &str,
@@ -493,18 +520,7 @@ async fn fetch_fallback(
     client: &Client,
     spotify_id: &str,
 ) -> Result<APIResponse, Box<dyn std::error::Error>> {
-    let html = client
-        .get(format!("https://open.spotify.com/embed/track/{spotify_id}"))
-        .send()
-        .await?
-        .error_for_status()?
-        .text()
-        .await?;
-    let data = regex::Regex::new(r#"(?s)<script id="__NEXT_DATA__"[^>]*>(.*?)</script>"#)?
-        .captures(&html)
-        .ok_or("no data in Spotify's embed page")?;
-    let page: Value = serde_json::from_str(&data[1])?;
-    let entity = &page["props"]["pageProps"]["state"]["data"]["entity"];
+    let entity = embed_entity(client, spotify_id).await?;
     let title = entity["name"].as_str().ok_or("no title in Spotify's embed page")?;
     let artists: Vec<&str> = entity["artists"]
         .as_array()

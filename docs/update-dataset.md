@@ -22,7 +22,7 @@ Commit `hitster-datasets/`, `all_songs.csv`, `songs.jsonl`, `errors.jsonl`, `out
 - Before copying a changed set: a playlist in `playlists/` that already differed from `output/` was maintained by hand.
 - Card count against `current.json`: cards without track or video are missing without notice.
 - Years are those of the Spotify release (late for reissues). `6666` or `0`: none found.
-- Videos found by artist and title instead of ISRC (always for rows with ISRC `null`) may be covers or live versions.
+- Entries with `maybe` in `songs.jsonl`: the video's title, artist or length differs from the song's (`grep maybe songs.jsonl`).
 
 ## Known problems
 

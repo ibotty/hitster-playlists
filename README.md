@@ -35,7 +35,7 @@ To run the scripts or update the data yourself, you need your own **YouTube API 
 `dataset [--database hitster-datasets/current.json] <command>` builds the playlists from Hitster's set database, in four stages (plus `fetch`):
 
 * `tracks`: Spotify IDs of the database -> title, artist, ISRC, year in `all_songs.csv` (via sp-api.dominikstahl.dev; if that refuses a track, via Spotify's embed page and Deezer)
-* `videos`: rows of `all_songs.csv` -> YouTube video by ISRC, else by artist and title (yt-dlp), in `songs.jsonl`, failures in `errors.jsonl`
+* `videos`: rows of `all_songs.csv` -> YouTube video by ISRC, else by artist and title (yt-dlp), in `songs.jsonl`; `maybe` names what differs from the song (title, artist, length), failures in `errors.jsonl`
 * `playlists`: database + `all_songs.csv` + `songs.jsonl` -> one playlist per set in `output/`
 * `sets`: database -> set list `playlists.csv`
 

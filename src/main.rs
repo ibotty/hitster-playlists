@@ -123,7 +123,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         let dataset = dataset::Dataset::from_json(database);
         match command {
             DatasetCommand::Tracks(i) => dataset.tracks(i.all, i.limit).await,
-            DatasetCommand::Videos(i) => dataset.videos(i.all, i.limit),
+            DatasetCommand::Videos(i) => dataset.videos(i.all, i.limit).await,
             DatasetCommand::Playlists => dataset.playlists(),
             DatasetCommand::Sets => dataset.sets(),
             DatasetCommand::Fetch { .. } => unreachable!(),
