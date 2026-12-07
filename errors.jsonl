@@ -23,3 +23,633 @@
 {"spotify_id": "0NWgepQUz3RUXpKRVhbYMS", "error": "Parse Error: expected `,` or `}` at line 1 column 57", "output": "{\"id\": \"NNeebVjTUT0\", \"title\": \"How Soon Is Now? (From \"Charmed\")\", \"url\": \"https://www.youtube.com/watch?v=NNeebVjTUT0\"}\n"}
 {"spotify_id": "4yEoNNlMEyd3IrHplDmQCq", "error": "Parse Error: EOF while parsing a value at line 1 column 0", "output": ""}
 {"spotify_id": "3be9WCRV8u1RUACXZRaodr", "title": "Hot", "error": "No result or yt-dlp failed"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"61vlMpyFxXmxvahvA7Bi3z","title":"QUE ONDA"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"24fTcomarrcJJ3u8dVmzz7","title":"Drôles De Dames"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3rKrHjvtRpH5NDEMq2EVRz","title":"The X-Files Theme (Main Title: Materia Primoris)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6jrUkiTkD90JPUWcPfO8w1","title":"ロマンティックあげるよ (21st century ver.)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5wRcS2hS5C97vBgr5ga4nG","title":"おどるポンポコリン～ちびまる子ちゃん 誕生 25th Version～"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4auleowVdRUDSLGb4tm5Xz","title":"摩訶不思議アドベンチャー! (2005 ver.)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2i6X1ALEo8tpKQhujqEYxk","title":"走れマキバオー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4wXNNWkfD8JLN8AFSCYXvb","title":"オラはにんきもの"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2KOlWlyl0iZ4aFcvUQOsPN","title":"ドラえもんのうた"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1YaK1kIu6DANfG2CdxV4Y1","title":"笑顔が好きだから"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5TfqjmXzeNReThEW7AXDTo","title":"さんぽ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5B18jtARfah9NG5CwfUXDL","title":"はじめてのチュウ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0qfKS9eE1cIyT6zOJz0YP9","title":"おれは怪物くんだ - オープニング・TVサイズ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"42S5PVNFPb4xwxl51HVh0k","title":"謎"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3sWf7Np8Rzh7gJOJESJQ2C","title":"デリケートに好きして"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5rguyGUoFOAXp8aSEeZBX3","title":"めざせポケモンマスター"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"00PlRV5QvD3WsE6dHJ8wax","title":"忍者ハットリくん"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6InX9TFsaezFfm8E258IuT","title":"Secret of my heart"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3qGXNA4cHPX7NzyeP8rZuN","title":"甲賀忍法帖"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"14GCPjb7YH4BDvhF0DrvV5","title":"Love Destiny"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3Kc7MCGYcgSw8RdOJE2oaO","title":"リクライム"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0UuMRmKDZSuSlUbTg5F3MG","title":"inner universe"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"01HcvUGKvU9Czl4z3A4sQI","title":"Deep In Abyss - Anime Intro Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3yG8hSz1chYPHPzPUhHQjO","title":"Bara en enda gång"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6MqNKIPm2tyTqqQjxQIG6F","title":"お料理行進曲"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"343P4NOfSrRoWq3l9hNfZl","title":"Sparkling Daydream"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5thv2ft3jvQBKgPKTkKvQm","title":"History Maker"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3zWSQmFru3KFYK4lbWqpgh","title":"HIGHSCHOOL OF THE DEAD"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0AiRpK3u9OeM37Wsdkk8eJ","title":"創聖のアクエリオン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2tlFYDs8Uql85FKK5kL7ha","title":"Don't say \"lazy\""}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"35HhTsMus2B7hA7rfbrp84","title":"ライオン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5VZn5Gsn2ckFJ2bmRo9GPe","title":"ルパン三世のテーマ - 「ルパン三世のテーマ'78」シングル・ヴァージョン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6l0TtKPrTSuA1ATJhLR0e0","title":"ヒトリノ夜"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0tHHZmjsmKkkRhXQ2hGziT","title":"Tomorrow"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6TTAZeyRDN03BHlhQ9Lq6L","title":"貴方の側に。"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1OugCc4G4lXxSrDXahmdXL","title":"プラチナ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"64yajM6CxtLghmgB53VeXT","title":"インフェルノ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4wVxUzjArOmT8qQxqeCgOV","title":"紅蓮の弓矢 - TVサイズver."}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3xeUlKzj8PLodj9dalf3EQ","title":"ラムのラブソング"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3QIqA4XilRURrB1Efvynmv","title":"恋はくえすちょん"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1c7alUM5wJn6O0rG3Gio7I","title":"メリッサ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1UDw29EsOh3Rx1e5fYsbaG","title":"僕の戦争"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1PGCzcLCqV1yu9M3FmxKlu","title":"ゴールデンタイムラバー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7dQovfNtTx042gZErs0bdq","title":"アタシのドレス"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6V9J5JmJC5kki2m7e2X9HG","title":"ブルーウォーター"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7bTwUygo2Fl1GwPidJXxo0","title":"ドリーム・シフト"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0e4jGLY8dwOnhniy2Hdtzc","title":"あなただけ見つめてる"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4erqYSpO92UlSpFz2V63LS","title":"Realize"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4qDQfj6SpwLRIwqMchU8Mp","title":"きてよパーマン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2OvfUwEd9alJnJ9aziiucw","title":"Sexy Sexy,"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0XwNZh26KzqJIKtX5pNLhl","title":"ゆずれない願い - Complete ver"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4471sYwCSWCFqWkyvBQjuB","title":"Adesso e Fortuna　～炎と永遠～"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2pmroIJiBpYFAyKaw6zZxr","title":"もう一度ピーターパン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5P97xlvOl6IadKTLVId5ap","title":"あんなに一緒だったのに"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"78W4mTLIh4qoLu92W4IQhO","title":"ライラック"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0XQThv1Hw168f4HssxlAgL","title":"エ－ル～あなたの夢が叶うまで～"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3IQVO65WURdPKdQhUlusDi","title":"乙女のポリシー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6oT13AZPh97zsU5JJlqhpj","title":"ジョジョ〜その血の運命"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4g345xmbPGGHDSv5sMLEsS","title":"I See the Light - Japanese Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0cSkn2l67csUljEy0EEBPn","title":"炎"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1bf8JWS76QZLRRsGeVfWF9","title":"メガネを外して"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4LZ8V5AzbbnLAzyD48onT6","title":"ガッチャマンの歌"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6x4Fs0NWNMF6R4iEMskNk5","title":"翔べ！ガンダム"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0SohmPN4MtO7VibcjaPfkD","title":"正解はひとつ!じゃない!!"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"50GJM77tDwZ6OH3iuj9xil","title":"ゲゲゲの鬼太郎(墓場の鬼太郎)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1wstHd1OmAsH1Sy9qcPhrk","title":"GO! GO! MANIAC"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2Hbf37RA8S4vBA4VY241Lh","title":"風といっしょに"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"05UmsHakWA32O8FZrmpoWa","title":"All the Way"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5omQL0li1emtsxFOj0Byf5","title":"もののけ姫(もののけ姫)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0xYNmOfqoQTlrjpAXGb2pX","title":"Cloud Age Symphony"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7f7LQSoV2zGzbPWTbP7SLv","title":"いつも何度でも"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0opkjjC7nn6YO8NXzkDAPP","title":"オリオンをなぞる"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6H50cUxxUh1Q1cNd3jHuU0","title":"夢冒険"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4VybOjyc4NkR62wr8ujltT","title":"よあけのみち"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5VVkCfHAa2ayYRBGbRyRD1","title":"君をのせて"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"48YWMz5GQWxX5QsTLhwbcl","title":"ラブ・ラブ・ミンキーモモ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2slAg7ke4EQkzqayiSrsTH","title":"うしろゆびさされ組"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2OxpBoBM7oFmQ08ueSeP1z","title":"ようかい体操第一"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3BfMfSFBd2spcQ3P2pK8Ic","title":"宇宙戦艦ヤマト"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4dpixPmNmDIN36TUYjieGH","title":"みなしごハッチ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3eL2e1q3Nmw7276FyBJJsu","title":"人誑し / ひとたらし"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1vZvmDH13KbkYdYIBnLTJG","title":"マクロス"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"20vxuKaBzGQQ2zcY1rDzn1","title":"天才バカボン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6yEblNtkfQPMbrb2FovkQo","title":"CHANGE THE WORLD"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"25W9H9MwBZ3Ju0nELdgTeS","title":"A Whole New World - Japanese Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4fm6OG0rP6lg0BMwEVYQPf","title":"Get along"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6xUxz58WC2J4jUjENOj8zi","title":"あしたのジョー - 1980 リテイク ver."}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6Vq4Z7jiKzCrmxYzCe7QOM","title":"Preserved Roses"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7dVZBUR06TnFQCJLJbfdtV","title":"恋をしたのは"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7KRIVYAdAvTWaR7Mzfmnbv","title":"モノクロのキス"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1Kcq7K7u4z5hS8OKU9ksw2","title":"バカサバイバー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4gkBteZrhBSE10J0RoPcyR","title":"テレポーテーション -恋の未確認-"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"63CbmTcrmJlFYSehryyG48","title":"おジャ魔女カーニバル!!"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2tHQgtm46XngnOFgATFJWM","title":"心絵"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0Db5hjUbBwh3EdcuVRbMMj","title":"葛飾ラプソディー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1TgBRjzoQDtyzeVc08FFyI","title":"サザエさん一家"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6FEABJMKAHeFuz3OrKw5ix","title":"夢をかなえてドラえもん"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6uR92injo4PDzSrOPRFfHt","title":"シュガーソングとビターステップ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"23IyjhwMWNhb8lrMtXKvXt","title":"オバQ音頭"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1xc9r9pgQ3CG7iViKPf0cQ","title":"イマジネーション"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3fSWMbzFRBew3EbAlDPE1u","title":"となりのトトロ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5QqtGNxfd9O02i5G8SZR0k","title":"近道したい"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2hiZdM4UPiyx9oS29xlU9f","title":"鉄人28号"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"72zujXU2gjddcwOw48spLR","title":"さぁ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0OMsLUf2ee3xxIXFdw9XBI","title":"ど根性ガエル"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7cuNMhnKATnECVuF3jc7No","title":"輝きは君の中に"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"47eLnWll78mdBJjcgJu34o","title":"フィクション"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"43bGrywq4gIWKawbTKVUUk","title":"Remember Me (End Credit Version) - Japanese Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0nZtTXoR9IJNhuv4NY34hd","title":"いとおしい人のために - TV SIZE"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3s067jTdOv8wnuUHeXdtjT","title":"ホログラム"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1wKNjt94Q6xdcHAuW5Wviz","title":"POP TEAM EPIC"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6AmDMNyz5x5OKky3aDAD6q","title":"TOMORROW"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4PV8SwQEJCdRmfv4Nkji0K","title":"アンバランスなKissをして"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4uHNxJJMHYcU1KvUjXRF56","title":"キン肉マンGo Fight! (2005 ver.)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0PM5ZDLThS6EJS4M1657z8","title":"アンパンマンのマーチ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2gSkvrwfCXCgqeugzezn97","title":"廻廻奇譚"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0D4mD3IcmPLoFFxANcWC5N","title":"人として軸がぶれている"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7DDTJqbNR68SCwmRDCt1p6","title":"大人になんかならないよ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4vWp6itxmwGH9Igtu4lmrX","title":"Blurry Eyes"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1XfLeMPPmMoCrXPvj3Pe2Z","title":"Nameless Story"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2kLWSmKHhfUBepkIA9oNe5","title":"Abyss - from Kaiju No. 8"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"48h2O24oTHPDJ6BiJPydQ7","title":"鉄腕アトム"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5gW0U6PfSZxs3ZqcQvIf6L","title":"ラピスラズリ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"37kQVP0SDgAmg5Tm8yKNbb","title":"きみにとどけ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"79ZBxqcfy7a0eO50IQOkdV","title":"失われた伝説を求めて"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5Pt0OPGciIUaeAqqVcyFeb","title":"僕であるために"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0fFATFopUWFPwjUPQClRCe","title":"New Future"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0ISm2pV7oZ6VvjJ1T19v1T","title":"聖少女領域"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7FZtJru0XzbzwUP5pO7Mh0","title":"檄! 帝国華撃団"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1tpTMUY3JtRUhAwK3h4I2O","title":"You've Got a Friend in Me - Japanese Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5ivbm4oJtoxxR782EGVCK5","title":"JUST COMMUNICATION"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0tgDYSFrNlMiHyIonNskre","title":"サムライハート"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5NkAtdJ1SHR8DzeCuqLiPR","title":"ドリーム・ストライカー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1PEnAbM2sVcj4c4Ko2UmOg","title":"明日へと駆け出してゆこう"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0arQqAHMB2ZUbdW58XJbo0","title":"想い出がいっぱい"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3fbEsr4mfsFbKYOBU074Fy","title":"ムーンライト伝説"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4QnBRJaUqw1iopIT39mcZY","title":"Let It Go - Japanese Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5WZ6lxBhcncHgc2qkTBih2","title":"ドキメキダイアリー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5YRDGgdOshUPA17m7yzY7p","title":"One more time, One more chance"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0PUoNLjLtrSCNwIvvbERS2","title":"愛にできることはまだあるかい"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1PCqZJzzQu7daM74tjlMDL","title":"ぼくドラえもん"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1USa7J43clch1mEhwuF3fM","title":"タイムボカン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1tuMDuMSHZ9V2SQveJCuPS","title":"INVOKE -インヴォーク-"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4jA0QrBuoA7I5tJ73HNGaF","title":"ロマンス"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"61PZRoWepD1fWsww0qLqZe","title":"THE HERO !! ～怒れる拳に火をつけろ～"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3YKWIX7Z3u58eq9aavhf2R","title":"青空のナミダ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3o8ONcwSyYI6s3JgrBLWrE","title":"サバイバル"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"38t5vhqXeycbHUi7isviQU","title":"月迷風影"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2dzF7OvfbI8Cu3NGnNT1Ix","title":"水の星へ愛をこめて"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2wCAvM1a0mif1rXaXzgAJU","title":"君が好きだと叫びたい"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0eHv2HCxtNv1g3IiydZHjO","title":"DANZEN！ふたりはプリキュア"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6wOazYrDGLhMAhwU6RArlg","title":"Sing My Pleasure"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7xm0KJMfeaJQmQdDxAipiY","title":"チキチキバンバン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6DDWZxNZZG4itqKTYhdGfs","title":"名探偵コナン メイン・テーマ（業火の向日葵ヴァージョン）"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4uraEw7BcTjMmUcRKE3XaD","title":"Dearest"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0Ls55eK7IjgplLX9x1dmr4","title":"微笑みの爆弾"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4qtSl6Cbu68xuf8CMyHBFY","title":"The Wolf"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2bNy80yqs8WwD76qzafXMx","title":"Bang en boomerang - Swedish Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"21Ko7CH62N6s0sq2nfttv2","title":"Det blir alltid värre framåt natten"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"00fmRtagkwJxRCaD9UV597","title":"Nygammal vals - Live At Berns, Stockholm, Sweden / 1970"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"10AwlsmVEASSiWORkKcgRo","title":"Satellit"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5Jk7C8ukmT2GE4nq0xUOVE","title":"Nästa Weekend"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"61hgZt5HEewtSjxibp01Vy","title":"Växeln hallå"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1Eao9svXafEWI3jbZQq0sh","title":"Godmorgon"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1MKnczkbL1Itv9ZmBuM3qj","title":"Diggi-Loo Diggi-Ley"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1LiPcvWAEMC4AMUnHDbppP","title":"Beatles - svensk version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3zN9mql7O0p80ekg09pOPt","title":"Som om himlen brann"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3wS2DROhloZzNpodVOZFDz","title":"Ska vi plocka körsbär i min trädgård"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"13p4BxB2BPIzG3hI8UE6ti","title":"Ring, Ring - Swedish Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2J1FDNZmgNntWxARtd2xRy","title":"Heartbreak Hotel"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"47Pxuu3SkR99dZHSHc1cyt","title":"Oh My God"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0QPKoQySeA86D4xEFicTUb","title":"Mademoiselle"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6BeMPWCaUo1cB51mLmzeYf","title":"Med hjärtats egna ord"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3BdAVTDazl0jW9Jpxz0VYh","title":"Jennie Jennie"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5Hdi8Nr6VtgSCHdG7VXcX5","title":"This Is My Life"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3g4KaqQET7Ba4p2h68PTSp","title":"Det börjar verka kärlek, banne mej"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"24i7foL25YN1luo1gGpLij","title":"Anne-Li"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"33qw98yPnShEQMoF72ORUa","title":"Amazing"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5O0vp24JcQYfKyuMA1HbDY","title":"Sjunde himlen"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2aeVGqdsF7WbKZkwhcCeqm","title":"Det gör ont"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4aPcTg1kfDZjGmwySuLT23","title":"Hallå hela pressen"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3QBgSTconBZcmJOAtMsozb","title":"Kommer du ihåg mig?"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"64WR5TPXZZ2wsWYA3enKfK","title":"Popular"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1FcnKSUsAoHRc9Yww8WUbv","title":"Bulletproof"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7aleO65wxmrijCugl55XJz","title":"Michelangelo (Men så svara då!)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7wmY9iqkKPJS5B8bo0JTZU","title":"Din egen melodi"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6QwScqcqTLMsmshFZbWTef","title":"Cherie"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1Uy045RBKXiMRDzE5jysip","title":"Oh My God!"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3JxRyswhWDBro7rdB6LCow","title":"Att älska dig"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2EVe9sltTybN3H0c7uTJCt","title":"För att du finns"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7fsWDVy88i6gznoQtlbOio","title":"(Du är så) Yeah Yeah, Wow Wow"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2P1ECkDoi0n5bX8DGjFyTb","title":"Stjärna på himlen - Radio Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7fOgrKhpR8n5Va2PLxIofG","title":"Save Me"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5Tbc2O2q1NCux8F0lYiEo0","title":"Underbart"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1trFWLqROUmpKRkFFJ23XO","title":"Paradise - Radio Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4PW4ZQwk17Ho7mqHrpZZJu","title":"Sing for Me"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"76EIGbnLwTNRjoqtDDE4lE","title":"En gång i Stockholm"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"58nr9yCQaNSAnJNpu76ieP","title":"Hero"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3opnJwjuydd24wr02tukSQ","title":"Gå och göm dig, Åke Tråk"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6vFdrfBrhNgiyjRdx2QXoW","title":"Du gör mig hel igen - Festival Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2fBUqPX8evdebLHFhu47f1","title":"Allt som jag ser"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4A2fR30sQDjPX785mEnyW0","title":"Driver dagg faller regn"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"18QNCDw0d2KS7caoZSlcO1","title":"Stanna hos mig"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1Of9VtxHRyrjqFKchPNbK1","title":"Mirakel"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1githXSs5WbmfZ8fTZBR30","title":"Habibi"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6Fz1FZkA4VfE7mmx5JlEsf","title":"En riktig jävla schlager"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"33t1a23OVsFoiiAP8XuifV","title":"C'est La Vie"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6ILLewvivHQSpOX3N3jbBM","title":"Trying to Recall"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0jj8k92MWwmTtDCyNRUAR9","title":"Säg det med en sång"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4LZ9AFqEje0cTXgp0qxBqW","title":"Nattmara"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"54DT5BhQXKg1lo7ezNvkYc","title":"Spring för livet"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7D3Qvn7FJavBlTvtyMoKfP","title":"Burning Alive"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3M1MbdMOc0MMD9oxsscdtw","title":"Crazy in Love"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6oDkCmfVcSd9NXAKk1b4Ll","title":"If I Were Sorry"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"22GUo3v9Jh4dziy5scPDig","title":"Empty Room"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2sjZkR11bgYNjDOHqjvCK1","title":"Begging"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2cFu6ZnctyXKApy8UfRjLk","title":"Moving On"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7Lj6m3aqS443faUNNdfJZm","title":"Varför är kärleken röd"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5j4pszCXNu9mA7nXpClgem","title":"E' de' det här du kallar kärlek"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4yOSH4Ys4I5JTjCYqQI0zL","title":"Världen utanför"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7bqCkZ0dhUmvLKx5a2QZ5t","title":"Samba Sambero"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2JaJegLpuY3YcneLfyd8wR","title":"Never Let It Go"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6bE9Vh84XTWoeK0YONosGF","title":"Nattens änglar"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5OspxAgDSK5gU6HgTt7wHr","title":"100%"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3bStHo82wIj86GnOqe17Ml","title":"Johnny the Rocker"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4PsRgo6bDwZK1woV2JuV8w","title":"Hur svårt kan det va"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1Iqj8b6bACZn0dIvBNlUFe","title":"Eldorado"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4WauBn1erchwa738WcpoQe","title":"Alexandra"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3GbgOBpbw71zpy7lCnU6N6","title":"In The Club"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3B1QZcT1mnQQKknSTSjt8e","title":"Annorstädes vals"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0mZIL0tKxdjpLz2yL4IHRH","title":"Du skänker mening åt mitt liv"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"000uPbEAb9tlFkCJ1DIOcw","title":"Kom"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4MCwzqH7tgwDGaDMnhhyiq","title":"Alla andra får varann"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"64etTfDce9tLWdY5BAXmRw","title":"Me and My Drum"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7DqSUx6B58XhhAhv9Oz1ma","title":"You're Out Of My Life"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0Sd0ZRGih5LTTcwutm1r7m","title":"Det Vackraste"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"28ghjLqAxD7g9fEmZNUsDh","title":"Hon Kommer Med Solsken"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6wmwHJUE0tpPulaOO2KGhz","title":"A Little Bit of Love"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1A6HigdQfxxgFGyRPOvFml","title":"Olé olé"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"570MSgOGWpri3eG33OePzW","title":"Adrenaline"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"30nf9FXigeYnKcD8u4Yo7r","title":"You"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5VAFC56qr1oo0WiBbHzThc","title":"Survivor"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2TTXW9HldWbnLLAT9MQOBH","title":"Stjärnorna"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0wLhzEditu0G6jRcjf1Sls","title":"The Saviour"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2Hx61KuedgBKOaJ1GfflJe","title":"Just Nu - Bonus Track"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4ut7uc5pTPixey8zomS5Ah","title":"Manboy"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0avnkB7GrQhhhDex14zZK2","title":"Svart-Olas polska"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"14BJEmweSNLrdekZDF9j8V","title":"All the Feels"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1Taqw1VEHl8Gy9qAZtRLAq","title":"Oh, vilken härlig da'"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2vpkZuprf0oJ21y6Uh2zDp","title":"Johan B. Lund"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4EwfoDXW6FBN8gYNNf2uGb","title":"Ding dong"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"13jVyxOVLCaCc0XRUVQmBx","title":"Zum zum zum lilla sommarbi"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"69o3qL8watZsJZJPS6cuuR","title":"Kärleken är"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4y81ov9ojdBPu5eLhDKxS9","title":"En dag"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7CmnvK09PHuTnwkQMJO32U","title":"När min vän"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0iX546BYbRgHk8vXl6NTtC","title":"Not a Sinner Nor a Saint"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4zzBbgaEUZ6ciMu0wZbbHX","title":"Porslin"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5E0DPn2m1oAigfof05lKmJ","title":"Se på mig"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3W4KgHEftnzUD69DoY1mHZ","title":"Charlie Chaplin"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4ENmFSJSFaoMhvazzcnBjS","title":"Las Vegas"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7Kz4f9CgtAfbmPBMX5q2ZV","title":"La Voix"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3dSbsdPNpH28iSl3nTi1VP","title":"Big Time Party"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7bXyv33f65kA869ALm9gRk","title":"Det ligger i luften"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2a2sb0qPETbDqCRQhXyk1C","title":"Hela världen för mig"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1VcdAFk5gO8grhSxIIvxZE","title":"April april"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2cnJW9LlHRgJhATHUp3zXR","title":"Missarna"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5HGnrlhkCoShHfVZwGCRYX","title":"Augustin"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1TZtXdQwnbk1jOXnfyShRb","title":"Bröder"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3skPxRfJ0OphXzRFxkovX0","title":"Jag ger mig inte"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0pLk5wllL0U4fH7mYFASpA","title":"Trendy Discotheque"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1ZZg7lCb29LApbbk8iNmId","title":"I Won't Shake (La La Gunilla)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5jaPX2VglcZJXghJey87O8","title":"Lilla Stjärna"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0Bh0h2Ugi50jfCWcO1x8As","title":"Håll om mig ikväll"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6BtZZOfA3g0LafV8LgZ39D","title":"Nattens drottning"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"485RAkVJ0pbneJk8yQwFq6","title":"Keep On Walking"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0d324sZPTwhsNjTxaFNbfn","title":"Boogieman Blues"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4pFgAIjcZbNtWsvzJ9BqMj","title":"Om igen"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"41JoFynH9ln8bCfWaCBSy5","title":"Utan att fråga"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5efqOerTsbWSLshOUI53Lg","title":"Thank You"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0FHdIaVGgAjxAjEUxpq6Fn","title":"Vem e som oss"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6wRGbtIJsIPt71aC0bQlra","title":"Tell The World I'm Here"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1iccoO82j8OXLAWR4b09Ib","title":"Minns du Hollywood"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0jZ4fre462hosE6k5EgRVS","title":"Dansa i neon"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2huwADhvdZ98rBZ15rguX2","title":"Natural"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1eVSgfj4JN9T5RE5seKYXN","title":"Anropar försvunnen"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7KUIkBKcgU89hDKCnq9JM3","title":"1000 Miles"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4aJ1AoiwjzsOxWqabRTJd3","title":"Dag efter dag"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4IZy2nI5mAxLtlLPbcErqc","title":"Blame It On The Disco"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"63b5mhYruR2lTlTngbbO3u","title":"Min kärlekssång till dej"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4Vg4aicJ6wzbhdpDh1Nq8L","title":"Baby Goodbye"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"06xX9E1BTTwyOwyaBuszSK","title":"Fångad av en stormvind - Swedish Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4gxV1ImRk1Yqc627vuSjih","title":"Igår, Idag"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2K8820paFJ1dy2NOwntK5N","title":"Ingen annan väg"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4dGT8BY6Q9XM6rgrQDoqDU","title":"Tvillingsjäl"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7ARlhQ3ZSYg2AngHT9uUWn","title":"Som en vind"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5Vu25xkAIliFJTMpkXHPGh","title":"Fångad i en dröm"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6KLQd3xxFPz5qlHke2UWys","title":"Livet är som ett träd"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"17jKShUIh1IQrmVd3Igf1c","title":"Mitt i ett äventyr"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5kI61e8YOAxhQO7UBKQ0CW","title":"Waterloo - Swedish Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4prmEJ4F7lHcBeumKk2PhH","title":"Picadilly Circus"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3slik9WStKlRMguGSyDdCV","title":"Bed on Fire"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7uSr7Ye24xIh6rxRzDWNCu","title":"Night Of Passion"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1Z4zGDjmHURFmHAd0OAV2t","title":"Judy min vän"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6yCZ8PebzxeOaMEqszdw8t","title":"En sommardröm"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4ldXgqnQ9jJ1mYRTmg9O9B","title":"Groupie"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5dpkOqj8pVFn3nS8OvMJNG","title":"Min kärlek"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1uh9A0lBBKQ5H6CjeidTTd","title":"Juliette & Jonathan"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7Gg4MWLJHDPX40mo8Y8Z9u","title":"Miss Decibel"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5Y4nhmtlC9nS9Lyd9ZeTfl","title":"Just Like a Boomerang"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"20NfHnLzpw6qoAKOX8BFaQ","title":"Genom Eld & Vatten"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"78wjKHVNERvgZ3y0bVYqWc","title":"Ge aldrig upp"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0qcU7RJl0yqdci3zTvFk29","title":"Venus Butterfly"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3PtOulOrWEnmUBlhNgQEC5","title":"Se mig"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7fUY7ILB8abyd97O0781E7","title":"Raduj się świecie"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6IyM1d0DOlb8S3tUGi7wPB","title":"Coraz Bliżej Święta"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5NNVvBE2LaxspjXeULulcp","title":"Dziś nadzieja rodzi się"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7aV953PoraxQrm4eeBPgD2","title":"Śnieg"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6TnQ3I9Z91QQ1ULJ3CoVYH","title":"Przybieżeli do Betlejem"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0eIvbojCG0J7wiJrvRL2uY","title":"Kołysanka"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5bUoNVWOn3ZCDXTO6fEqj8","title":"25 grudnia (2023)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"10mnIwKNoRQcS4WN3jkdA2","title":"Kto nas woła"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"57uGV5dHIt9PhPX7ZdqXfS","title":"Kolęda Dwóch Serc"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4Ee246sTngD782fIBWzicf","title":"Skrzypi Woz"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2jGMeDK9d17ClSrhO1O4YI","title":"Od Świąt Do Świąt"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6Ja6XbYU9k1nBJrB3Q93fm","title":"Bóg się rodzi"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"036b0cLRS7KtVMqizeQtAY","title":"Wielkie swiateczne calowanie"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4z77VPWmxxMosO4o2jD8uT","title":"Kto Wie?"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1NkgNsfsSeSWoU8Oumzu5y","title":"Na Całej Połaci Śnieg"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2NVLjhEvcrAioDu1mM0pTW","title":"Pada śnieg (feat. Krzysztof Antkowiak)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"39TwDEuEpGbSSS88QauNU9","title":"Miejsce przy stole"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0NakuakmqhM4qU0jlWxMzJ","title":"Kolęda dla obecnych"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4Fgi6UreR43qcuCBqvlxJw","title":"Ten zimowy czas"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5SHes44JiDIThA1d05UcWE","title":"Święta cały rok"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7Ldki5xJbS9bYuQSbqYX2r","title":"Święta, święta"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6MyzkJkQdsTswZNLn77f5N","title":"Uciekali, uciekali"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5LVWLliIk3uBhzPuZ0j6Qr","title":"Gdy Wigilia Jest"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3zYufmyv6HOuiHn1eMR6Ja","title":"Desert Rose"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1YP8p4pt7DGiynft7N6ATE","title":"If Only You (Radio Edit)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3R7fjB38qajI6JR69y5k4e","title":"Walking Away"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5KsnpZN6czffg0NgasoQOG","title":"Apest tevi"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6pDaE06cI1hsjahPwDCVlp","title":"We Are The People"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3Yypq95ytj4GWQPR6nQfuE","title":"Dzērvenīte"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2zqOBGMixPy021ILLZ7zoM","title":"Jätke võtmed väljapoole"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"18dYlWQI1mYlG89ShnaULT","title":"Trys Milijonai"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0e8sqgcaSMZEDFaFN4B4Fl","title":"Kažkas atsitiko"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"34sGnIHB3ZthMvHpNX1i7e","title":"Day 'N' Nite - Crookers Remix"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3MRQ3CSjoiV1HFil8ykM9M","title":"I Still Haven't Found What I'm Looking For - Remastered 2007"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"663Karu2rvKLdnY0eo1n3M","title":"Call Me When You're Sober"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"46b149mMnK4WXgQuGia4a9","title":"Rudens"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6jJn2uBui1SzUbLlYLWXCz","title":"Võta Aega"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2O3T4KTlTTV5Y4fCiAN4qq","title":"Schrei - 2006"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0fBSs3fRoh1yJcne77fdu9","title":"Video Games"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6zrIMcwCxMBNOiNuaTdklH","title":"Sedam dana"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0OiRA0Tl3qt0YDUoJeOTKs","title":"Party - Demo"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0b0yqfrtoZCaO6X9uYOUTh","title":"Ich bin ich (Wir sind wir)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2nuuHJ3RIhkVZrOnVi4tFm","title":"If Only I Could"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2NCh5hwrluY1w5D3BxDXMq","title":"Under Jolly Roger"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1sPCvzfNv50THzXixBznct","title":"Volando Voy - Rumba - Remastered 2018"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6FJmVOcQPaRYGiJQRIpWAL","title":"I Wan'na Be Like You (The Monkey Song) - From \"The Jungle Book\" / Soundtrack Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6YGXfo3seXKt7rm7YDb9ne","title":"カリスマックス"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7olq3voAecbAnYcvMT2Nnp","title":"倍倍FIGHT! - CANDY TUNE JAPAN TOUR 2025 -AUTUMN- TUNE QUEST 勇気の証バンドver."}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4uExduLOcjKMzHYegnhOmR","title":"LOVEマシーン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2zZXUgdUq99K7ifkhMxgsI","title":"Funny Funny"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4mBL2cHJBZDQ303gcpP9H6","title":"Who's Johnny"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0m4jVVZrsv0bLkAr1uM6UG","title":"Do That To Me One More Time"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6FFvfxwq90FDA4dkfV6tfv","title":"L’Uomo Tigre (Live)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1m84Ysju2zxyh0tIsXQdQp","title":"Khedni maak"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3o3tjOvCqV6rrNYMzEIqxo","title":"Sare' Makatibi"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3hbA861LvHZIjKmNYSTAfe","title":"حبيبة قلبي"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6al0lZxs8ts0UJUCoHECpa","title":"Baila"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4SmgnjBh5jb7a86Gtp9pYf","title":"On perd la tête"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1REy2Bm9XrSoRMBKNXW69l","title":"Choosin' Texas"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"05vTGiwFFK7fBx4xM33TPY","title":"Beautiful Sunday"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7dwQTcRhGIGLIUDq1HC0Yq","title":"Be Bop a Lula"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3ksPFy5kFRSqQznfYURWaK","title":"Pieces - Live"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2MYahT79x5fnWYnqN6nHdB","title":"Alleen Met Jou"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0IIDem8wnu5SHSrJ5tRwYT","title":"Spijt Is Voor Later"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5t1fL0fLCfDUvWnftRhGoh","title":"Het Fluitlied - Uit De Amazon Original Serie LOL: Last One Laughing"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0dwUYijG4c54dux9vho9ey","title":"Ai Se Eu Te Pego"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7e4zDInS6tA2jwzphvs2Ay","title":"Jamaican (Bam Bam)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4RiJvobUGlKXqOvt9AFnsx","title":"Jugendliebe"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3KQJPx0vCVHvzlgDUdka5r","title":"Verdammt (Und dann stehst du im Regen) - Long Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0SgeCVMO6mITFks8dQpXy4","title":"Nur du schaffst das"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4Dmy5YeYRbps72elJ3h3K6","title":"Himmelblaue Augen - Single Mix"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2osGEsatZbdQXHmVYponKV","title":"Der kleine Prinz (Ein Engel, der Sehnsucht heißt)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"26ZANfcV6Qx5VeyXibbez5","title":"Schwarze Rose"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0EOAlrxqsoOzBqSHzfbX91","title":"Fc Bayern - Forever Number One"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3Hjbxo6TLr0wptTDTxI6qH","title":"Über jedes Bacherl geht a Brückerl"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1o6qlnKZEANFrj8YsWGR6D","title":"Sie beisst und kratzt"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1EaV2NKrunY5JHksK9Vt1d","title":"Schmidtchen Schleicher"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3iKTDosKzbciQwZ6p9Ow4E","title":"Der Papa wird's schon richten"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4qKZ0E63qWQNJbqbSrPGd9","title":"Monika"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7vUv7Q9Zpl1hgiraq06Ruz","title":"Die Bouzouki klang durch die Sommernacht"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3RJmEVKnhQfuupLyZkydtV","title":"Lieb mich ein letztes Mal"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0W7BNEprDuWmh5xyVSEZ1q","title":"Resi, i hol di mit mei'm Traktor ab"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3ODDkzwIsHPRxTmtjP4DCs","title":"SOU GRANDE NO AMOR"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0xOYdH8mLzkKKKiEdcPgcb","title":"Wasted Love"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5AJ9hqTS2wcFQCELCFRO7A","title":"MILLION DOLLAR BABY"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3xIMkM5LgbVDkpO74O3Np3","title":"Rush"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6f68Ac5tt5BQOpwr0BV9oN","title":"I Just Might"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4Lvc9SbPc0svm9TEoMgFzB","title":"SexyBack (feat. Timbaland)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6qFPVSSN0lVhwM6EJws4Jd","title":"Candy Shop - Radio Edit/Super Clean"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0C2G2gRAI18lbqNvWD1Ieu","title":"ゲゲゲの鬼太郎"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"61vlMpyFxXmxvahvA7Bi3z","title":"QUE ONDA"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"24fTcomarrcJJ3u8dVmzz7","title":"Drôles De Dames"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3rKrHjvtRpH5NDEMq2EVRz","title":"The X-Files Theme (Main Title: Materia Primoris)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6jrUkiTkD90JPUWcPfO8w1","title":"ロマンティックあげるよ (21st century ver.)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5wRcS2hS5C97vBgr5ga4nG","title":"おどるポンポコリン～ちびまる子ちゃん 誕生 25th Version～"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4auleowVdRUDSLGb4tm5Xz","title":"摩訶不思議アドベンチャー! (2005 ver.)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2i6X1ALEo8tpKQhujqEYxk","title":"走れマキバオー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4wXNNWkfD8JLN8AFSCYXvb","title":"オラはにんきもの"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2KOlWlyl0iZ4aFcvUQOsPN","title":"ドラえもんのうた"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1YaK1kIu6DANfG2CdxV4Y1","title":"笑顔が好きだから"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5TfqjmXzeNReThEW7AXDTo","title":"さんぽ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5B18jtARfah9NG5CwfUXDL","title":"はじめてのチュウ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0qfKS9eE1cIyT6zOJz0YP9","title":"おれは怪物くんだ - オープニング・TVサイズ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"42S5PVNFPb4xwxl51HVh0k","title":"謎"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3sWf7Np8Rzh7gJOJESJQ2C","title":"デリケートに好きして"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5rguyGUoFOAXp8aSEeZBX3","title":"めざせポケモンマスター"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"00PlRV5QvD3WsE6dHJ8wax","title":"忍者ハットリくん"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6InX9TFsaezFfm8E258IuT","title":"Secret of my heart"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3qGXNA4cHPX7NzyeP8rZuN","title":"甲賀忍法帖"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"14GCPjb7YH4BDvhF0DrvV5","title":"Love Destiny"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3Kc7MCGYcgSw8RdOJE2oaO","title":"リクライム"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0UuMRmKDZSuSlUbTg5F3MG","title":"inner universe"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"01HcvUGKvU9Czl4z3A4sQI","title":"Deep In Abyss - Anime Intro Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3yG8hSz1chYPHPzPUhHQjO","title":"Bara en enda gång"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6MqNKIPm2tyTqqQjxQIG6F","title":"お料理行進曲"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"343P4NOfSrRoWq3l9hNfZl","title":"Sparkling Daydream"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5thv2ft3jvQBKgPKTkKvQm","title":"History Maker"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3zWSQmFru3KFYK4lbWqpgh","title":"HIGHSCHOOL OF THE DEAD"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0AiRpK3u9OeM37Wsdkk8eJ","title":"創聖のアクエリオン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2tlFYDs8Uql85FKK5kL7ha","title":"Don't say \"lazy\""}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"35HhTsMus2B7hA7rfbrp84","title":"ライオン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5VZn5Gsn2ckFJ2bmRo9GPe","title":"ルパン三世のテーマ - 「ルパン三世のテーマ'78」シングル・ヴァージョン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6l0TtKPrTSuA1ATJhLR0e0","title":"ヒトリノ夜"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0tHHZmjsmKkkRhXQ2hGziT","title":"Tomorrow"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6TTAZeyRDN03BHlhQ9Lq6L","title":"貴方の側に。"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1OugCc4G4lXxSrDXahmdXL","title":"プラチナ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"64yajM6CxtLghmgB53VeXT","title":"インフェルノ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4wVxUzjArOmT8qQxqeCgOV","title":"紅蓮の弓矢 - TVサイズver."}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3xeUlKzj8PLodj9dalf3EQ","title":"ラムのラブソング"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3QIqA4XilRURrB1Efvynmv","title":"恋はくえすちょん"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1c7alUM5wJn6O0rG3Gio7I","title":"メリッサ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1UDw29EsOh3Rx1e5fYsbaG","title":"僕の戦争"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1PGCzcLCqV1yu9M3FmxKlu","title":"ゴールデンタイムラバー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7dQovfNtTx042gZErs0bdq","title":"アタシのドレス"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6V9J5JmJC5kki2m7e2X9HG","title":"ブルーウォーター"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7bTwUygo2Fl1GwPidJXxo0","title":"ドリーム・シフト"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0e4jGLY8dwOnhniy2Hdtzc","title":"あなただけ見つめてる"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4erqYSpO92UlSpFz2V63LS","title":"Realize"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4qDQfj6SpwLRIwqMchU8Mp","title":"きてよパーマン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2OvfUwEd9alJnJ9aziiucw","title":"Sexy Sexy,"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0XwNZh26KzqJIKtX5pNLhl","title":"ゆずれない願い - Complete ver"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4471sYwCSWCFqWkyvBQjuB","title":"Adesso e Fortuna　～炎と永遠～"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2pmroIJiBpYFAyKaw6zZxr","title":"もう一度ピーターパン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5P97xlvOl6IadKTLVId5ap","title":"あんなに一緒だったのに"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"78W4mTLIh4qoLu92W4IQhO","title":"ライラック"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0XQThv1Hw168f4HssxlAgL","title":"エ－ル～あなたの夢が叶うまで～"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3IQVO65WURdPKdQhUlusDi","title":"乙女のポリシー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6oT13AZPh97zsU5JJlqhpj","title":"ジョジョ〜その血の運命"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4g345xmbPGGHDSv5sMLEsS","title":"I See the Light - Japanese Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0cSkn2l67csUljEy0EEBPn","title":"炎"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1bf8JWS76QZLRRsGeVfWF9","title":"メガネを外して"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4LZ8V5AzbbnLAzyD48onT6","title":"ガッチャマンの歌"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6x4Fs0NWNMF6R4iEMskNk5","title":"翔べ！ガンダム"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0SohmPN4MtO7VibcjaPfkD","title":"正解はひとつ!じゃない!!"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"50GJM77tDwZ6OH3iuj9xil","title":"ゲゲゲの鬼太郎(墓場の鬼太郎)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1wstHd1OmAsH1Sy9qcPhrk","title":"GO! GO! MANIAC"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2Hbf37RA8S4vBA4VY241Lh","title":"風といっしょに"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"05UmsHakWA32O8FZrmpoWa","title":"All the Way"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5omQL0li1emtsxFOj0Byf5","title":"もののけ姫(もののけ姫)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0xYNmOfqoQTlrjpAXGb2pX","title":"Cloud Age Symphony"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7f7LQSoV2zGzbPWTbP7SLv","title":"いつも何度でも"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0opkjjC7nn6YO8NXzkDAPP","title":"オリオンをなぞる"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6H50cUxxUh1Q1cNd3jHuU0","title":"夢冒険"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4VybOjyc4NkR62wr8ujltT","title":"よあけのみち"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5VVkCfHAa2ayYRBGbRyRD1","title":"君をのせて"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"48YWMz5GQWxX5QsTLhwbcl","title":"ラブ・ラブ・ミンキーモモ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2slAg7ke4EQkzqayiSrsTH","title":"うしろゆびさされ組"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2OxpBoBM7oFmQ08ueSeP1z","title":"ようかい体操第一"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3BfMfSFBd2spcQ3P2pK8Ic","title":"宇宙戦艦ヤマト"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4dpixPmNmDIN36TUYjieGH","title":"みなしごハッチ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3eL2e1q3Nmw7276FyBJJsu","title":"人誑し / ひとたらし"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1vZvmDH13KbkYdYIBnLTJG","title":"マクロス"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"20vxuKaBzGQQ2zcY1rDzn1","title":"天才バカボン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6yEblNtkfQPMbrb2FovkQo","title":"CHANGE THE WORLD"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"25W9H9MwBZ3Ju0nELdgTeS","title":"A Whole New World - Japanese Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4fm6OG0rP6lg0BMwEVYQPf","title":"Get along"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6xUxz58WC2J4jUjENOj8zi","title":"あしたのジョー - 1980 リテイク ver."}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6Vq4Z7jiKzCrmxYzCe7QOM","title":"Preserved Roses"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7dVZBUR06TnFQCJLJbfdtV","title":"恋をしたのは"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7KRIVYAdAvTWaR7Mzfmnbv","title":"モノクロのキス"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1Kcq7K7u4z5hS8OKU9ksw2","title":"バカサバイバー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4gkBteZrhBSE10J0RoPcyR","title":"テレポーテーション -恋の未確認-"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"63CbmTcrmJlFYSehryyG48","title":"おジャ魔女カーニバル!!"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2tHQgtm46XngnOFgATFJWM","title":"心絵"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0Db5hjUbBwh3EdcuVRbMMj","title":"葛飾ラプソディー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1TgBRjzoQDtyzeVc08FFyI","title":"サザエさん一家"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6FEABJMKAHeFuz3OrKw5ix","title":"夢をかなえてドラえもん"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6uR92injo4PDzSrOPRFfHt","title":"シュガーソングとビターステップ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"23IyjhwMWNhb8lrMtXKvXt","title":"オバQ音頭"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1xc9r9pgQ3CG7iViKPf0cQ","title":"イマジネーション"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3fSWMbzFRBew3EbAlDPE1u","title":"となりのトトロ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5QqtGNxfd9O02i5G8SZR0k","title":"近道したい"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2hiZdM4UPiyx9oS29xlU9f","title":"鉄人28号"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"72zujXU2gjddcwOw48spLR","title":"さぁ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0OMsLUf2ee3xxIXFdw9XBI","title":"ど根性ガエル"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7cuNMhnKATnECVuF3jc7No","title":"輝きは君の中に"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"47eLnWll78mdBJjcgJu34o","title":"フィクション"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"43bGrywq4gIWKawbTKVUUk","title":"Remember Me (End Credit Version) - Japanese Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0nZtTXoR9IJNhuv4NY34hd","title":"いとおしい人のために - TV SIZE"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3s067jTdOv8wnuUHeXdtjT","title":"ホログラム"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1wKNjt94Q6xdcHAuW5Wviz","title":"POP TEAM EPIC"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6AmDMNyz5x5OKky3aDAD6q","title":"TOMORROW"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4PV8SwQEJCdRmfv4Nkji0K","title":"アンバランスなKissをして"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4uHNxJJMHYcU1KvUjXRF56","title":"キン肉マンGo Fight! (2005 ver.)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0PM5ZDLThS6EJS4M1657z8","title":"アンパンマンのマーチ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2gSkvrwfCXCgqeugzezn97","title":"廻廻奇譚"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0D4mD3IcmPLoFFxANcWC5N","title":"人として軸がぶれている"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7DDTJqbNR68SCwmRDCt1p6","title":"大人になんかならないよ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4vWp6itxmwGH9Igtu4lmrX","title":"Blurry Eyes"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1XfLeMPPmMoCrXPvj3Pe2Z","title":"Nameless Story"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2kLWSmKHhfUBepkIA9oNe5","title":"Abyss - from Kaiju No. 8"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"48h2O24oTHPDJ6BiJPydQ7","title":"鉄腕アトム"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5gW0U6PfSZxs3ZqcQvIf6L","title":"ラピスラズリ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"37kQVP0SDgAmg5Tm8yKNbb","title":"きみにとどけ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"79ZBxqcfy7a0eO50IQOkdV","title":"失われた伝説を求めて"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5Pt0OPGciIUaeAqqVcyFeb","title":"僕であるために"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0fFATFopUWFPwjUPQClRCe","title":"New Future"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0ISm2pV7oZ6VvjJ1T19v1T","title":"聖少女領域"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7FZtJru0XzbzwUP5pO7Mh0","title":"檄! 帝国華撃団"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1tpTMUY3JtRUhAwK3h4I2O","title":"You've Got a Friend in Me - Japanese Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5ivbm4oJtoxxR782EGVCK5","title":"JUST COMMUNICATION"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0tgDYSFrNlMiHyIonNskre","title":"サムライハート"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5NkAtdJ1SHR8DzeCuqLiPR","title":"ドリーム・ストライカー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1PEnAbM2sVcj4c4Ko2UmOg","title":"明日へと駆け出してゆこう"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0arQqAHMB2ZUbdW58XJbo0","title":"想い出がいっぱい"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3fbEsr4mfsFbKYOBU074Fy","title":"ムーンライト伝説"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4QnBRJaUqw1iopIT39mcZY","title":"Let It Go - Japanese Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5WZ6lxBhcncHgc2qkTBih2","title":"ドキメキダイアリー"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5YRDGgdOshUPA17m7yzY7p","title":"One more time, One more chance"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0PUoNLjLtrSCNwIvvbERS2","title":"愛にできることはまだあるかい"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1PCqZJzzQu7daM74tjlMDL","title":"ぼくドラえもん"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1USa7J43clch1mEhwuF3fM","title":"タイムボカン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1tuMDuMSHZ9V2SQveJCuPS","title":"INVOKE -インヴォーク-"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4jA0QrBuoA7I5tJ73HNGaF","title":"ロマンス"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"61PZRoWepD1fWsww0qLqZe","title":"THE HERO !! ～怒れる拳に火をつけろ～"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3YKWIX7Z3u58eq9aavhf2R","title":"青空のナミダ"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3o8ONcwSyYI6s3JgrBLWrE","title":"サバイバル"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"38t5vhqXeycbHUi7isviQU","title":"月迷風影"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2dzF7OvfbI8Cu3NGnNT1Ix","title":"水の星へ愛をこめて"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2wCAvM1a0mif1rXaXzgAJU","title":"君が好きだと叫びたい"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0eHv2HCxtNv1g3IiydZHjO","title":"DANZEN！ふたりはプリキュア"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6wOazYrDGLhMAhwU6RArlg","title":"Sing My Pleasure"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7xm0KJMfeaJQmQdDxAipiY","title":"チキチキバンバン"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6DDWZxNZZG4itqKTYhdGfs","title":"名探偵コナン メイン・テーマ（業火の向日葵ヴァージョン）"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4uraEw7BcTjMmUcRKE3XaD","title":"Dearest"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0Ls55eK7IjgplLX9x1dmr4","title":"微笑みの爆弾"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4qtSl6Cbu68xuf8CMyHBFY","title":"The Wolf"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2bNy80yqs8WwD76qzafXMx","title":"Bang en boomerang - Swedish Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"21Ko7CH62N6s0sq2nfttv2","title":"Det blir alltid värre framåt natten"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"00fmRtagkwJxRCaD9UV597","title":"Nygammal vals - Live At Berns, Stockholm, Sweden / 1970"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"10AwlsmVEASSiWORkKcgRo","title":"Satellit"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5Jk7C8ukmT2GE4nq0xUOVE","title":"Nästa Weekend"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"61hgZt5HEewtSjxibp01Vy","title":"Växeln hallå"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1Eao9svXafEWI3jbZQq0sh","title":"Godmorgon"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1MKnczkbL1Itv9ZmBuM3qj","title":"Diggi-Loo Diggi-Ley"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1LiPcvWAEMC4AMUnHDbppP","title":"Beatles - svensk version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3zN9mql7O0p80ekg09pOPt","title":"Som om himlen brann"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3wS2DROhloZzNpodVOZFDz","title":"Ska vi plocka körsbär i min trädgård"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"13p4BxB2BPIzG3hI8UE6ti","title":"Ring, Ring - Swedish Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2J1FDNZmgNntWxARtd2xRy","title":"Heartbreak Hotel"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"47Pxuu3SkR99dZHSHc1cyt","title":"Oh My God"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0QPKoQySeA86D4xEFicTUb","title":"Mademoiselle"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6BeMPWCaUo1cB51mLmzeYf","title":"Med hjärtats egna ord"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3BdAVTDazl0jW9Jpxz0VYh","title":"Jennie Jennie"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5Hdi8Nr6VtgSCHdG7VXcX5","title":"This Is My Life"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3g4KaqQET7Ba4p2h68PTSp","title":"Det börjar verka kärlek, banne mej"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"24i7foL25YN1luo1gGpLij","title":"Anne-Li"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"33qw98yPnShEQMoF72ORUa","title":"Amazing"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5O0vp24JcQYfKyuMA1HbDY","title":"Sjunde himlen"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2aeVGqdsF7WbKZkwhcCeqm","title":"Det gör ont"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4aPcTg1kfDZjGmwySuLT23","title":"Hallå hela pressen"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3QBgSTconBZcmJOAtMsozb","title":"Kommer du ihåg mig?"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"64WR5TPXZZ2wsWYA3enKfK","title":"Popular"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1FcnKSUsAoHRc9Yww8WUbv","title":"Bulletproof"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7aleO65wxmrijCugl55XJz","title":"Michelangelo (Men så svara då!)"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7wmY9iqkKPJS5B8bo0JTZU","title":"Din egen melodi"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6QwScqcqTLMsmshFZbWTef","title":"Cherie"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1Uy045RBKXiMRDzE5jysip","title":"Oh My God!"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3JxRyswhWDBro7rdB6LCow","title":"Att älska dig"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2EVe9sltTybN3H0c7uTJCt","title":"För att du finns"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7fsWDVy88i6gznoQtlbOio","title":"(Du är så) Yeah Yeah, Wow Wow"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2P1ECkDoi0n5bX8DGjFyTb","title":"Stjärna på himlen - Radio Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7fOgrKhpR8n5Va2PLxIofG","title":"Save Me"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5Tbc2O2q1NCux8F0lYiEo0","title":"Underbart"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1trFWLqROUmpKRkFFJ23XO","title":"Paradise - Radio Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4PW4ZQwk17Ho7mqHrpZZJu","title":"Sing for Me"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"76EIGbnLwTNRjoqtDDE4lE","title":"En gång i Stockholm"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"58nr9yCQaNSAnJNpu76ieP","title":"Hero"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3opnJwjuydd24wr02tukSQ","title":"Gå och göm dig, Åke Tråk"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6vFdrfBrhNgiyjRdx2QXoW","title":"Du gör mig hel igen - Festival Version"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2fBUqPX8evdebLHFhu47f1","title":"Allt som jag ser"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4A2fR30sQDjPX785mEnyW0","title":"Driver dagg faller regn"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"18QNCDw0d2KS7caoZSlcO1","title":"Stanna hos mig"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1Of9VtxHRyrjqFKchPNbK1","title":"Mirakel"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1githXSs5WbmfZ8fTZBR30","title":"Habibi"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6Fz1FZkA4VfE7mmx5JlEsf","title":"En riktig jävla schlager"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"33t1a23OVsFoiiAP8XuifV","title":"C'est La Vie"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6ILLewvivHQSpOX3N3jbBM","title":"Trying to Recall"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"0jj8k92MWwmTtDCyNRUAR9","title":"Säg det med en sång"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4LZ9AFqEje0cTXgp0qxBqW","title":"Nattmara"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"54DT5BhQXKg1lo7ezNvkYc","title":"Spring för livet"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7D3Qvn7FJavBlTvtyMoKfP","title":"Burning Alive"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3M1MbdMOc0MMD9oxsscdtw","title":"Crazy in Love"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6oDkCmfVcSd9NXAKk1b4Ll","title":"If I Were Sorry"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"22GUo3v9Jh4dziy5scPDig","title":"Empty Room"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2sjZkR11bgYNjDOHqjvCK1","title":"Begging"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2cFu6ZnctyXKApy8UfRjLk","title":"Moving On"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7Lj6m3aqS443faUNNdfJZm","title":"Varför är kärleken röd"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5j4pszCXNu9mA7nXpClgem","title":"E' de' det här du kallar kärlek"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4yOSH4Ys4I5JTjCYqQI0zL","title":"Världen utanför"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"7bqCkZ0dhUmvLKx5a2QZ5t","title":"Samba Sambero"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"2JaJegLpuY3YcneLfyd8wR","title":"Never Let It Go"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"6bE9Vh84XTWoeK0YONosGF","title":"Nattens änglar"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"5OspxAgDSK5gU6HgTt7wHr","title":"100%"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"3bStHo82wIj86GnOqe17Ml","title":"Johnny the Rocker"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"4PsRgo6bDwZK1woV2JuV8w","title":"Hur svårt kan det va"}
+{"error":"No result from yt-dlp or Odesli","spotify_id":"1Iqj8b6bACZn0dIvBNlUFe","title":"Eldorado"}
