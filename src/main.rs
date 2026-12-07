@@ -11,7 +11,7 @@ use rayon::iter::ParallelIterator;
 mod csv_parser;
 mod record;
 mod song;
-mod spotify;
+mod dataset;
 use clap::{Parser, Subcommand};
 use log::info;
 use std::sync::atomic::AtomicUsize;
@@ -64,12 +64,12 @@ enum Command {
     /// Generate Hashes
     Hashes,
     /// Build playlists from Hitster's set database
-    Spotify {
+    Dataset {
         /// Hitster's set database
         #[arg(long, default_value = "hitster-datasets/current.json", global = true)]
         database: String,
         #[command(subcommand)]
-        command: SpotifyCommand,
+        command: DatasetCommand,
     },
 }
 
@@ -84,7 +84,7 @@ struct Incremental {
 }
 
 #[derive(Subcommand, Debug)]
-enum SpotifyCommand {
+enum DatasetCommand {
     /// Look up title, artist, ISRC and year of the tracks (all_songs.csv)
     Tracks(Incremental),
     /// Search a YouTube video by ISRC (songs.jsonl, errors.jsonl)
@@ -115,18 +115,18 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         output_folder = args.input_folder.clone();
     }
 
-    if let Command::Spotify { database, command } = &args.command {
-        if let SpotifyCommand::Fetch { file } = command {
-            spotify::fetch(database, file.as_deref()).await?;
+    if let Command::Dataset { database, command } = &args.command {
+        if let DatasetCommand::Fetch { file } = command {
+            dataset::fetch(database, file.as_deref()).await?;
             return Ok(());
         }
-        let spotify = spotify::Spotify::from_json(database);
+        let dataset = dataset::Dataset::from_json(database);
         match command {
-            SpotifyCommand::Tracks(i) => spotify.tracks(i.all, i.limit).await,
-            SpotifyCommand::Videos(i) => spotify.videos(i.all, i.limit).await,
-            SpotifyCommand::Playlists => spotify.playlists(),
-            SpotifyCommand::Sets => spotify.sets(),
-            SpotifyCommand::Fetch { .. } => unreachable!(),
+            DatasetCommand::Tracks(i) => dataset.tracks(i.all, i.limit).await,
+            DatasetCommand::Videos(i) => dataset.videos(i.all, i.limit).await,
+            DatasetCommand::Playlists => dataset.playlists(),
+            DatasetCommand::Sets => dataset.sets(),
+            DatasetCommand::Fetch { .. } => unreachable!(),
         }
         return Ok(());
     }

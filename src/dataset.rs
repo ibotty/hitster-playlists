@@ -17,25 +17,25 @@ use std::str::FromStr;
 use std::{thread, time::Duration};
 
 #[derive(Debug, serde::Deserialize, Serialize)]
-pub struct Spotify {
+pub struct Dataset {
     pub updated_on: i64,
-    pub gamesets: Vec<SpotifyGameset>,
+    pub gamesets: Vec<Gameset>,
 }
 
 #[derive(Debug, serde::Deserialize, Serialize)]
-pub struct SpotifyGameset {
+pub struct Gameset {
     pub sku: String,
-    pub gameset_data: SpotifyGamesetData,
+    pub gameset_data: GamesetData,
 }
 
 #[derive(Debug, serde::Deserialize, Serialize)]
-pub struct SpotifyGamesetData {
+pub struct GamesetData {
     pub gameset_language: String,
     pub gameset_name: String,
-    pub cards: Vec<SpotifyCard>,
+    pub cards: Vec<GamesetCard>,
 }
 #[derive(Debug, serde::Deserialize, Serialize)]
-pub struct SpotifyCard {
+pub struct GamesetCard {
     #[serde(deserialize_with = "deserialize_number_from_string")]
     pub CardNumber: u32,
     pub Spotify: String,
@@ -84,7 +84,7 @@ where
     // Und parsen diesen String dann in einen u32
     u32::from_str(&s).map_err(serde::de::Error::custom)
 }
-impl SpotifyGamesetData {
+impl GamesetData {
     pub fn guess_country_code(&self) -> String {
         let lang = self.gameset_language.trim().to_lowercase();
 
@@ -145,7 +145,7 @@ impl SpotifyGamesetData {
     }
 }
 
-impl Spotify {
+impl Dataset {
     pub fn from_json(file_path: &str) -> Self {
         debug!("Reading JSON from {}", file_path);
 
@@ -163,9 +163,9 @@ impl Spotify {
 
         // Deserialisierung
         match serde_json::from_reader(reader) {
-            Ok(spotify) => {
-                debug!("Successfully parsed Spotify data");
-                spotify
+            Ok(dataset) => {
+                debug!("Successfully parsed the dataset");
+                dataset
             }
             Err(e) => {
                 error!("Failed to parse JSON in {}: {}", file_path, e);
@@ -198,7 +198,7 @@ fn open_output(name: &str, all: bool) -> File {
         .unwrap()
 }
 
-fn playlist_name(gameset: &SpotifyGameset) -> String {
+fn playlist_name(gameset: &Gameset) -> String {
     let country_code = gameset.gameset_data.guess_country_code();
     if gameset.gameset_data.gameset_name == "Hitster Original" {
         format!("hitster-{}.csv", country_code)
@@ -207,7 +207,7 @@ fn playlist_name(gameset: &SpotifyGameset) -> String {
     }
 }
 
-impl Spotify {
+impl Dataset {
     /// Look up title, artist, ISRC and year of unknown tracks and append them to `all_songs.csv`.
     pub async fn tracks(&self, all: bool, limit: Option<usize>) {
         let known: HashSet<String> = if all {
@@ -220,7 +220,7 @@ impl Spotify {
                 .collect()
         };
         let mut seen = HashSet::new();
-        let unique: Vec<&SpotifyCard> = self
+        let unique: Vec<&GamesetCard> = self
             .gamesets
             .iter()
             .flat_map(|g| &g.gameset_data.cards)

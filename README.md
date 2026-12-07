@@ -31,8 +31,8 @@ To run the scripts or update the data yourself, you need your own **YouTube API 
 * `metadata`: update titles and durations
 * `hashes`: recompute hashes
 
-### Spotify pipeline
-`spotify [--database hitster-datasets/current.json] <command>` builds the playlists from Hitster's set database, in four stages (plus `fetch`):
+### Dataset pipeline
+`dataset [--database hitster-datasets/current.json] <command>` builds the playlists from Hitster's set database, in four stages (plus `fetch`):
 
 * `tracks`: Spotify IDs of the database -> title, artist, ISRC, year in `all_songs.csv` (via sp-api.dominikstahl.dev; if that refuses a track, via Spotify's embed page and Deezer)
 * `videos`: rows of `all_songs.csv` -> YouTube video by ISRC (yt-dlp), else the one Odesli links, in `songs.jsonl`, failures in `errors.jsonl`
