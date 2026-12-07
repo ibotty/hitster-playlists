@@ -113,7 +113,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         let spotify = spotify::Spotify::from_json(database);
         match command {
             SpotifyCommand::Tracks(i) => spotify.tracks(i.all, i.limit).await,
-            SpotifyCommand::Videos(i) => spotify.videos(i.all, i.limit),
+            SpotifyCommand::Videos(i) => spotify.videos(i.all, i.limit).await,
             SpotifyCommand::Playlists => spotify.playlists(),
             SpotifyCommand::Sets => spotify.sets(),
         }

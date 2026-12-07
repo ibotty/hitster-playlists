@@ -1,6 +1,6 @@
 use crate::csv_parser::read_csv;
 use crate::song::Song;
-use log::{debug, error, info};
+use log::{debug, error, info, warn};
 use rand::RngExt;
 use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 use reqwest::Client;
@@ -246,8 +246,15 @@ impl Spotify {
         let client = Client::new();
         let mut failed = 0;
         for card in todo {
-            match fetch_api_response(&client, &card.Spotify).await {
-                Some(api) => wtr
+            let result = match fetch_api_response(&client, &card.Spotify).await {
+                Ok(api) => Ok(api),
+                Err(e) => {
+                    warn!("{}: {e}, trying Spotify's embed page and Deezer", card.Spotify);
+                    fetch_fallback(&client, &card.Spotify).await
+                }
+            };
+            match result {
+                Ok(api) => wtr
                     .serialize(Card {
                         spotify_id: api.spotify_id,
                         title: api.title,
@@ -257,18 +264,20 @@ impl Spotify {
                         CardNumber: card.CardNumber,
                     })
                     .unwrap(),
-                None => {
+                Err(e) => {
                     failed += 1;
-                    error!("API request failed for ID {}", card.Spotify);
+                    error!("Lookup failed for ID {}: {e}", card.Spotify);
                 }
             }
+            // per row, so an interrupted run leaves no partial row
+            wtr.flush().unwrap();
         }
-        wtr.flush().unwrap();
         info!("Looked up {}, failed {failed}", todo.len() - failed);
     }
 
-    /// Search a YouTube video by ISRC for rows of `all_songs.csv` missing in `songs.jsonl`.
-    pub fn videos(&self, all: bool, limit: Option<usize>) {
+    /// Search a YouTube video by ISRC for rows of `all_songs.csv` missing in `songs.jsonl`;
+    /// without a hit, take the video Odesli links to the Spotify track.
+    pub async fn videos(&self, all: bool, limit: Option<usize>) {
         let cards: Vec<Card> = read_csv("all_songs.csv").unwrap();
         let known = if all { HashMap::new() } else { read_videos() };
         let unknown: Vec<&Card> = cards
@@ -286,6 +295,7 @@ impl Spotify {
         let mut output_file = open_output("songs.jsonl", all);
         let mut error_file = open_output("errors.jsonl", false);
         let mut rng = rand::rng();
+        let client = Client::new();
         let mut failed = 0;
         for (i, card) in todo.iter().enumerate() {
             if i > 0 {
@@ -293,7 +303,14 @@ impl Spotify {
                 thread::sleep(Duration::from_millis(rng.random_range(1500..3500)));
             }
             info!("{} - {} - {}", card.spotify_id, card.artist, card.title);
-            match search_youtube(card) {
+            let mut video = match card.isrc.as_str() {
+                "null" => None,
+                _ => search_youtube(card),
+            };
+            if video.is_none() {
+                video = odesli_youtube(&client, &card.spotify_id).await;
+            }
+            match video {
                 Some(video) => {
                     writeln!(output_file, "{}", serde_json::to_string(&video).unwrap()).unwrap()
                 }
@@ -303,7 +320,7 @@ impl Spotify {
                     let entry = serde_json::json!({
                         "spotify_id": card.spotify_id,
                         "title": card.title,
-                        "error": "No result or yt-dlp failed",
+                        "error": "No result from yt-dlp or Odesli",
                     });
                     writeln!(error_file, "{entry}").unwrap();
                 }
@@ -418,11 +435,130 @@ fn fix_json_quotes(input: &str) -> String {
     }
     input.to_string()
 }
-async fn fetch_api_response(client: &Client, spotify_id: &str) -> Option<APIResponse> {
+async fn fetch_api_response(
+    client: &Client,
+    spotify_id: &str,
+) -> Result<APIResponse, Box<dyn std::error::Error>> {
     let url = format!("https://sp-api.dominikstahl.dev/api/isrc/{}", spotify_id);
     let json: Value = client
         .get(&url)
         .timeout(std::time::Duration::from_secs(5))
+        .send()
+        .await?
+        .error_for_status()?
+        .json()
+        .await?;
+
+    let parse = || {
+        Some(APIResponse {
+            spotify_id: json.get("id")?.as_str()?.to_string(),
+            title: json.get("name")?.as_str()?.to_string(),
+            artist: json
+                .get("artists")?
+                .as_array()?
+                .iter()
+                .filter_map(|artist| artist.get("name")?.as_str())
+                .collect::<Vec<_>>()
+                .join(" - "),
+            isrc: json
+                .get("external_ids")?
+                .get("isrc")
+                .and_then(|v| v.as_str())
+                .unwrap_or("null")
+                .to_string(),
+            release_year: json
+                .get("album")?
+                .get("release_date")?
+                .as_str()?
+                .get(0..4)?
+                .parse::<u16>()
+                .ok(),
+        })
+    };
+    parse().ok_or_else(|| format!("unexpected response: {json:.200}").into())
+}
+
+/// Days since 1970-01-01 of a `YYYY-MM-DD` date.
+fn day_number(date: &str) -> Option<i64> {
+    let mut parts = date.get(..10)?.split('-').map(|part| part.parse::<i64>().ok());
+    let (y, m, d) = (parts.next()??, parts.next()??, parts.next()??);
+    let (y, m) = if m <= 2 { (y - 1, m + 9) } else { (y, m - 3) };
+    Some(365 * y + y.div_euclid(4) - y.div_euclid(100) + y.div_euclid(400) + (153 * m + 2) / 5 + d - 719469)
+}
+
+/// For tracks the lookup service refuses: title, artists and release date from Spotify's public
+/// embed page, the ISRC (if any) from the Deezer track of that name released within a day of that date.
+async fn fetch_fallback(
+    client: &Client,
+    spotify_id: &str,
+) -> Result<APIResponse, Box<dyn std::error::Error>> {
+    let html = client
+        .get(format!("https://open.spotify.com/embed/track/{spotify_id}"))
+        .send()
+        .await?
+        .error_for_status()?
+        .text()
+        .await?;
+    let data = regex::Regex::new(r#"(?s)<script id="__NEXT_DATA__"[^>]*>(.*?)</script>"#)?
+        .captures(&html)
+        .ok_or("no data in Spotify's embed page")?;
+    let page: Value = serde_json::from_str(&data[1])?;
+    let entity = &page["props"]["pageProps"]["state"]["data"]["entity"];
+    let title = entity["name"].as_str().ok_or("no title in Spotify's embed page")?;
+    let artists: Vec<&str> = entity["artists"]
+        .as_array()
+        .ok_or("no artists in Spotify's embed page")?
+        .iter()
+        .filter_map(|artist| artist["name"].as_str())
+        .collect();
+    let date = entity["releaseDate"]["isoString"].as_str().unwrap_or_default();
+    // some tracks have none: then no Deezer track can be told apart, so no ISRC
+    let day = day_number(date);
+
+    let hits: Value = client
+        .get(reqwest::Url::parse_with_params(
+            "https://api.deezer.com/search",
+            &[("q", format!("{} {title}", artists.join(" ")).as_str()), ("limit", "5")],
+        )?)
+        .send()
+        .await?
+        .error_for_status()?
+        .json()
+        .await?;
+    let mut isrc = None;
+    for hit in hits["data"].as_array().into_iter().flatten() {
+        let track: Value = client
+            .get(format!("https://api.deezer.com/track/{}", hit["id"]))
+            .send()
+            .await?
+            .error_for_status()?
+            .json()
+            .await?;
+        let released = track["release_date"].as_str().and_then(day_number);
+        if let (Some(day), Some(released)) = (day, released)
+            && (released - day).abs() <= 1
+        {
+            isrc = track["isrc"].as_str().map(str::to_string);
+            break;
+        }
+    }
+    if isrc.is_none() {
+        warn!("{spotify_id}: no Deezer track \"{} {title}\" released around {}, no ISRC", artists.join(" "), date.get(..10).unwrap_or("an unknown date"));
+    }
+    Ok(APIResponse {
+        spotify_id: spotify_id.to_string(),
+        title: title.to_string(),
+        artist: artists.join(" - "),
+        // "null": `videos` then asks Odesli instead of searching by ISRC
+        isrc: isrc.unwrap_or_else(|| "null".to_string()),
+        release_year: date.get(..4).and_then(|year| year.parse().ok()),
+    })
+}
+
+/// The YouTube video Odesli (song.link) links to a Spotify track.
+async fn odesli_youtube(client: &Client, spotify_id: &str) -> Option<FinalVideoResult> {
+    let links: Value = client
+        .get(format!("https://api.song.link/v1-alpha.1/links?url=spotify:track:{spotify_id}"))
         .send()
         .await
         .ok()?
@@ -431,29 +567,14 @@ async fn fetch_api_response(client: &Client, spotify_id: &str) -> Option<APIResp
         .json()
         .await
         .ok()?;
-
-    Some(APIResponse {
-        spotify_id: json.get("id")?.as_str()?.to_string(),
-        title: json.get("name")?.as_str()?.to_string(),
-        artist: json
-            .get("artists")?
-            .as_array()?
-            .iter()
-            .filter_map(|artist| artist.get("name")?.as_str())
-            .collect::<Vec<_>>()
-            .join(" - "),
-        isrc: json
-            .get("external_ids")?
-            .get("isrc")
-            .and_then(|v| v.as_str())
-            .unwrap_or("null")
-            .to_string(),
-        release_year: json
-            .get("album")?
-            .get("release_date")?
-            .as_str()?
-            .get(0..4)?
-            .parse::<u16>()
-            .ok(),
+    let entity = &links["entitiesByUniqueId"][links["linksByPlatform"]["youtube"]["entityUniqueId"].as_str()?];
+    let id = entity["id"].as_str()?;
+    Some(FinalVideoResult {
+        id: id.to_string(),
+        title: entity["title"].as_str()?.to_string(),
+        url: format!("https://www.youtube.com/watch?v={id}"),
+        spotify_id: spotify_id.to_string(),
     })
 }
+
+const DATABASE_URL: &str = "https://hitster.jumboplay.com/hitster-assets/gameset_database.json";
