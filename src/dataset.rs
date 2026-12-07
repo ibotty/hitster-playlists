@@ -14,10 +14,7 @@ use std::fs::{File, OpenOptions};
 use std::io::{BufRead, BufReader, Write};
 use std::process::Command;
 use std::str::FromStr;
-use std::{
-    thread,
-    time::{Duration, Instant},
-};
+use std::{thread, time::Duration};
 
 #[derive(Debug, serde::Deserialize, Serialize)]
 pub struct Dataset {
@@ -280,9 +277,9 @@ impl Dataset {
         info!("Looked up {}, failed {failed}", todo.len() - failed);
     }
 
-    /// Search a YouTube video by ISRC for rows of `all_songs.csv` missing in `songs.jsonl`;
-    /// without a hit, take the video Odesli links to the Spotify track.
-    pub async fn videos(&self, all: bool, limit: Option<usize>) {
+    /// Search a YouTube video for rows of `all_songs.csv` missing in `songs.jsonl`: by ISRC,
+    /// without a hit by artist and title.
+    pub fn videos(&self, all: bool, limit: Option<usize>) {
         let cards: Vec<Card> = read_csv("all_songs.csv").unwrap();
         let known = if all { HashMap::new() } else { read_videos() };
         let unknown: Vec<&Card> = cards
@@ -300,32 +297,20 @@ impl Dataset {
         let mut output_file = open_output("songs.jsonl", all);
         let mut error_file = open_output("errors.jsonl", false);
         let mut rng = rand::rng();
-        let client = http_client();
         let mut failed = 0;
-        let mut last_odesli: Option<Instant> = None;
         for (i, card) in todo.iter().enumerate() {
             if i > 0 {
                 // YouTube dislikes quick successive requests.
                 thread::sleep(Duration::from_millis(rng.random_range(1500..3500)));
             }
             info!("{} - {} - {}", card.spotify_id, card.artist, card.title);
-            let mut video = match card.isrc.as_str() {
+            let by_isrc = match card.isrc.as_str() {
                 "null" => None,
-                _ => search_youtube(card),
+                isrc => search_youtube(card, &format!("\"{isrc}\"")),
             };
-            if video.is_none() {
-                // Odesli's free tier allows 10 requests per minute.
-                let wait = last_odesli
-                    .and_then(|last| Duration::from_millis(6500).checked_sub(last.elapsed()));
-                if let Some(wait) = wait {
-                    tokio::time::sleep(wait).await;
-                }
-                last_odesli = Some(Instant::now());
-                match odesli_youtube(&client, &card.spotify_id).await {
-                    Ok(found) => video = Some(found),
-                    Err(e) => warn!("Odesli: {e}"),
-                }
-            }
+            let video = by_isrc.or_else(|| {
+                search_youtube(card, &format!("{} {}", card.artist.replace(" - ", " "), card.title))
+            });
             match video {
                 Some(video) => {
                     writeln!(output_file, "{}", serde_json::to_string(&video).unwrap()).unwrap()
@@ -336,7 +321,7 @@ impl Dataset {
                     let entry = serde_json::json!({
                         "spotify_id": card.spotify_id,
                         "title": card.title,
-                        "error": "No result from yt-dlp or Odesli",
+                        "error": "No result or yt-dlp failed",
                     });
                     writeln!(error_file, "{entry}").unwrap();
                 }
@@ -394,9 +379,9 @@ impl Dataset {
         wtr.flush().unwrap();
     }
 }
-pub fn search_youtube(card: &Card) -> Option<FinalVideoResult> {
+pub fn search_youtube(card: &Card, query: &str) -> Option<FinalVideoResult> {
     let output = Command::new("yt-dlp")
-        .arg(format!("ytsearch1:\"{}\"", card.isrc))
+        .arg(format!("ytsearch1:{query}"))
         .arg("--flat-playlist")
         .arg("--print")
         // Wichtig: Wir bauen das JSON-Template für yt-dlp
@@ -568,7 +553,7 @@ async fn fetch_fallback(
         spotify_id: spotify_id.to_string(),
         title: title.to_string(),
         artist: artists.join(" - "),
-        // "null": `videos` then asks Odesli instead of searching by ISRC
+        // "null": `videos` then searches by artist and title only
         isrc: isrc.unwrap_or_else(|| "null".to_string()),
         release_year: date.get(..4).and_then(|year| year.parse().ok()),
     })
@@ -590,29 +575,6 @@ fn http_client() -> Client {
     Client::builder().user_agent("hitster-playlists").build().unwrap()
 }
 
-/// The YouTube video Odesli (song.link) links to a Spotify track.
-async fn odesli_youtube(
-    client: &Client,
-    spotify_id: &str,
-) -> Result<FinalVideoResult, Box<dyn std::error::Error>> {
-    let links: Value = client
-        .get(format!("https://api.song.link/v1-alpha.1/links?url=spotify:track:{spotify_id}"))
-        .send()
-        .await?
-        .error_for_status()?
-        .json()
-        .await?;
-    let entity = &links["entitiesByUniqueId"][links["linksByPlatform"]["youtube"]["entityUniqueId"].as_str().unwrap_or_default()];
-    let (Some(id), Some(title)) = (entity["id"].as_str(), entity["title"].as_str()) else {
-        return Err(format!("no YouTube video for {spotify_id}").into());
-    };
-    Ok(FinalVideoResult {
-        id: id.to_string(),
-        title: title.to_string(),
-        url: format!("https://www.youtube.com/watch?v={id}"),
-        spotify_id: spotify_id.to_string(),
-    })
-}
 
 const DATABASE_URL: &str = "https://hitster.jumboplay.com/hitster-assets/gameset_database.json";
 
