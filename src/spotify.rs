@@ -87,7 +87,9 @@ pub struct Card {
 
 #[derive(Debug, serde::Deserialize, Serialize)]
 pub struct PlaylistInfo {
+    #[serde(rename = "Game")]
     pub gameset_name: String,
+    #[serde(rename = "File")]
     pub filename: String,
 }
 #[derive(Debug, Deserialize)]
@@ -343,8 +345,8 @@ impl Spotify {
         wtr.flush().unwrap();
 
          */
-        let mut wtr = csv::Writer::from_path("new_playlists.csv").unwrap();
-        self.gamesets.iter().for_each(|gameset| {
+        let mut wtr = csv::Writer::from_path("playlists.csv").unwrap();
+        self.gamesets.iter().filter(|gameset| !gameset.gameset_data.cards.is_empty()).for_each(|gameset| {
             let country_code = gameset.gameset_data.guess_country_code();
             let sku = &gameset.sku;
             let filename;
