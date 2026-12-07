@@ -14,25 +14,66 @@ jobs:
     name: Validate Playlists
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      # Pull requests from forks get a read-only token: they build without storing.
+      CAN_PUSH: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      # The checker binary is stored on ghcr.io as a one-file image, tagged by a hash of its sources.
+      - name: Image name
+        env:
+          SRC_HASH: ${{ hashFiles('src/**', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml') }}
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/checker:${RUNNER_OS,,}-${RUNNER_ARCH,,}-$SRC_HASH" >> "$GITHUB_ENV"
+
+      - name: Log in to ghcr.io
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Reuse the stored checker
+        id: stored
+        run: |
+          if docker pull -q "$IMAGE"; then
+            mkdir -p dist
+            docker cp "$(docker create "$IMAGE" -)":/checker dist/checker
+            echo found=true >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install the Rust toolchain
+        if: steps.stored.outputs.found != 'true'
+        run: rustup toolchain install
+
       - name: Setup Rust Cache
+        if: steps.stored.outputs.found != 'true'
         uses: Swatinem/rust-cache@v2
 
-      - name: Rust Toolchain installieren
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: stable
-          components: clippy
+      - name: Build the checker
+        if: steps.stored.outputs.found != 'true'
+        run: |
+          cargo build --release --locked
+          install -D target/release/songseeker-hitster-playlists dist/checker
 
-      - name: Kompilieren
-        run: cargo build --release
+      - name: Store the checker
+        if: steps.stored.outputs.found != 'true' && env.CAN_PUSH == 'true'
+        run: |
+          printf 'FROM scratch\nCOPY checker /checker\n' | docker build -q -t "$IMAGE" -f - dist
+          docker push -q "$IMAGE"
+
+      - name: Delete old stored checkers
+        if: steps.stored.outputs.found != 'true' && env.CAN_PUSH == 'true'
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: ${{ github.event.repository.name }}/checker
+          package-type: container
+          min-versions-to-keep: 3
 
       - name: Playlist Check
-
         env:
           API_KEY: ${{ secrets.API_KEY }}
-        run: cargo run --release -- --validate --availability
+        run: dist/checker --validate --availability
