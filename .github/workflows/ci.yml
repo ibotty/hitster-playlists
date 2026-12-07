@@ -71,7 +71,7 @@ jobs:
       - name: Build
         run: |
           cargo build --release --locked
-          install -D target/release/songseeker-hitster-playlists dist/checker
+          install -D target/release/hitster-playlists dist/checker
 
       - name: Log in to ghcr.io
         env:

@@ -1,11 +1,11 @@
 [package]
-name = "songseeker-hitster-playlists"
+name = "hitster-playlists"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.100"
 
 [dependencies]
-reqwest = { version = "0.13", features = ["json"] }
+reqwest = { version = "0.13", features = ["blocking", "json"] }
 tokio = { version = "1", features = ["full"] }
 serde = { version = "1.0", features = ["derive"] }
 dotenv = "0.15.0"
@@ -18,3 +18,4 @@ rayon = "1.11.0"
 sha2 = "0.11.0"
 hex = "0.4.3"
 clap = { version = "4.6.0", features = ["derive"] }
+rand = "0.10.1"
