@@ -578,3 +578,87 @@ async fn odesli_youtube(client: &Client, spotify_id: &str) -> Option<FinalVideoR
 }
 
 const DATABASE_URL: &str = "https://hitster.jumboplay.com/hitster-assets/gameset_database.json";
+
+fn gamesets(db: &Value) -> &[Value] {
+    db["gamesets"].as_array().map_or(&[], |v| v.as_slice())
+}
+
+fn describe(sets: &[&Value]) -> String {
+    sets.iter()
+        .map(|s| format!("{} {}", s["sku"], s["gameset_data"]["gameset_name"]))
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+/// Replace the database at `database` by a new one and keep the sets it dropped.
+pub async fn fetch(database: &str, file: Option<&str>) -> Result<(), Box<dyn std::error::Error>> {
+    let current: Option<Value> = match std::fs::read(database) {
+        Ok(b) => Some(serde_json::from_slice(&b)?),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
+        Err(e) => return Err(e.into()),
+    };
+    let bytes = match file {
+        Some(f) => std::fs::read(f)?,
+        None => {
+            let r = Client::new().get(DATABASE_URL).send().await?.error_for_status()?;
+            r.bytes().await?.to_vec()
+        }
+    };
+    let new: Value = serde_json::from_slice(&bytes)?;
+    let new_on = new["updated_on"].as_i64().ok_or("new data has no updated_on")?;
+    if gamesets(&new).is_empty() {
+        return Err("new data has no gamesets".into());
+    }
+    let Some(current) = current else {
+        std::fs::write(database, &bytes)?;
+        info!("Wrote {} ({} sets)", database, gamesets(&new).len());
+        return Ok(());
+    };
+    let old_on = current["updated_on"].as_i64().ok_or("current data has no updated_on")?;
+    if new_on == old_on {
+        info!("Already current (updated_on {})", old_on);
+        return Ok(());
+    }
+    if new_on < old_on {
+        return Err(format!("new data (updated_on {new_on}) is older than current ({old_on})").into());
+    }
+
+    let skus = |db| -> HashSet<&str> { gamesets(db).iter().filter_map(|s| s["sku"].as_str()).collect() };
+    let (old_skus, new_skus) = (skus(&current), skus(&new));
+    let dropped: Vec<&Value> = gamesets(&current)
+        .iter()
+        .filter(|s| s["sku"].as_str().is_none_or(|k| !new_skus.contains(k)))
+        .collect();
+    let added: Vec<&Value> = gamesets(&new)
+        .iter()
+        .filter(|s| s["sku"].as_str().is_none_or(|k| !old_skus.contains(k)))
+        .collect();
+
+    let mut dropped_file = None;
+    if !dropped.is_empty() {
+        let dir = std::path::Path::new(database).parent().unwrap_or(".".as_ref());
+        let path = dir.join(format!("dropped-{old_on}.json"));
+        let mut doc: Value = match std::fs::read(&path) {
+            Ok(b) => serde_json::from_slice(&b)?,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                serde_json::json!({ "updated_on": old_on, "gamesets": [] })
+            }
+            Err(e) => return Err(e.into()),
+        };
+        let have: HashSet<String> = gamesets(&doc).iter().filter_map(|s| s["sku"].as_str().map(String::from)).collect();
+        let list = doc["gamesets"].as_array_mut().ok_or("dropped file has no gamesets")?;
+        list.extend(dropped.iter().filter(|s| !s["sku"].as_str().is_some_and(|k| have.contains(k))).map(|s| (*s).clone()));
+        std::fs::write(&path, serde_json::to_string_pretty(&doc)? + "\n")?;
+        dropped_file = Some(path);
+    }
+    std::fs::write(database, &bytes)?;
+
+    info!("updated_on: {} -> {}", old_on, new_on);
+    info!("sets: {} -> {}", gamesets(&current).len(), gamesets(&new).len());
+    info!("added {}: {}", added.len(), describe(&added));
+    info!("dropped {}: {}", dropped.len(), describe(&dropped));
+    if let Some(p) = dropped_file {
+        info!("dropped sets saved to {}", p.display());
+    }
+    Ok(())
+}

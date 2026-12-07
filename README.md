@@ -32,12 +32,14 @@ To run the scripts or update the data yourself, you need your own **YouTube API 
 * `hashes`: recompute hashes
 
 ### Spotify pipeline
-`spotify [--database spotify.json] <command>` builds the playlists from Hitster's set database, in four stages:
+`spotify [--database hitster-datasets/current.json] <command>` builds the playlists from Hitster's set database, in four stages (plus `fetch`):
 
 * `tracks`: Spotify IDs of the database -> title, artist, ISRC, year in `all_songs.csv` (via sp-api.dominikstahl.dev; if that refuses a track, via Spotify's embed page and Deezer)
 * `videos`: rows of `all_songs.csv` -> YouTube video by ISRC (yt-dlp), else the one Odesli links, in `songs.jsonl`, failures in `errors.jsonl`
 * `playlists`: database + `all_songs.csv` + `songs.jsonl` -> one playlist per set in `output/`
 * `sets`: database -> set list `playlists.csv`
+
+`fetch [--file <path>]` replaces `hitster-datasets/current.json` with a new database (downloaded from hitster.jumboplay.com, or read from `--file`), unless it has the same `updated_on`; older or invalid data is refused. Sets that are gone from the new database are saved to `dropped-<old updated_on>.json` next to it (same schema; sets already in it are not added twice).
 
 `tracks` and `videos` only look up what is missing in their output file and append to it. `--all` redoes everything and rewrites the file; `--limit <n>` stops after n lookups.
 

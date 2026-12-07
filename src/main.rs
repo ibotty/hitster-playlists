@@ -66,7 +66,7 @@ enum Command {
     /// Build playlists from Hitster's set database
     Spotify {
         /// Hitster's set database
-        #[arg(long, default_value = "spotify.json", global = true)]
+        #[arg(long, default_value = "hitster-datasets/current.json", global = true)]
         database: String,
         #[command(subcommand)]
         command: SpotifyCommand,
@@ -93,6 +93,12 @@ enum SpotifyCommand {
     Playlists,
     /// Write the set list (playlists.csv)
     Sets,
+    /// Fetch a new database, keep the sets it dropped in dropped-<updated_on>.json
+    Fetch {
+        /// Read this already downloaded file instead of downloading
+        #[arg(long)]
+        file: Option<String>,
+    },
 }
 
 #[tokio::main]
@@ -110,12 +116,17 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     if let Command::Spotify { database, command } = &args.command {
+        if let SpotifyCommand::Fetch { file } = command {
+            spotify::fetch(database, file.as_deref()).await?;
+            return Ok(());
+        }
         let spotify = spotify::Spotify::from_json(database);
         match command {
             SpotifyCommand::Tracks(i) => spotify.tracks(i.all, i.limit).await,
             SpotifyCommand::Videos(i) => spotify.videos(i.all, i.limit).await,
             SpotifyCommand::Playlists => spotify.playlists(),
             SpotifyCommand::Sets => spotify.sets(),
+            SpotifyCommand::Fetch { .. } => unreachable!(),
         }
         return Ok(());
     }
