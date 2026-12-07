@@ -7,24 +7,23 @@ use std::{
 
 use crate::{checker::Checker, csv_parser::read_csv, song::Song};
 
-#[derive(Debug, serde::Deserialize, Clone)]
+#[derive(Debug, Clone)]
 pub struct Record {
-    #[serde(rename = "File")]
     pub file: String,
-    #[serde(rename = "Game")]
-    pub game: String,
 }
 
 impl Record {
-    pub fn get_sets(filename: &str) -> Result<Vec<Self>, Box<dyn std::error::Error>> {
-        let records: Vec<Record> = match read_csv(&filename) {
-            Ok(data) => data,
-            Err(e) => {
-                error!("Error while reading File '{}': {}", filename, e);
-                return Err(e.into());
+    /// The CSV files in `folder`, sorted by name.
+    pub fn get_sets(folder: &str) -> Result<Vec<Self>, Box<dyn std::error::Error>> {
+        let mut files = Vec::new();
+        for entry in std::fs::read_dir(folder)? {
+            let file = entry?.file_name().to_string_lossy().into_owned();
+            if file.ends_with(".csv") {
+                files.push(file);
             }
-        };
-        Ok(records)
+        }
+        files.sort();
+        Ok(files.into_iter().map(|file| Record { file }).collect())
     }
 }
 

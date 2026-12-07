@@ -20,9 +20,6 @@ use std::sync::atomic::Ordering;
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
 struct Args {
-    /// Path to the CSV file containing the playlists
-    #[arg(short, long, default_value = "playlists.csv")]
-    playlists: String,
     /// Output folder for the updated playlists
     #[arg(short, long, default_value = "")]
     output_folder: String,
@@ -71,7 +68,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let error_count = AtomicUsize::new(0);
 
-    let all_sets = Record::get_sets(&args.playlists)?;
+    let all_sets = Record::get_sets(&args.input_folder)?;
     let mut output_folder = args.output_folder;
     if output_folder.is_empty() {
         output_folder = args.input_folder.clone();
@@ -158,10 +155,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     if args.metadata || args.availability || args.update_urls {
         let checker = Checker::new();
         for set in sets {
-            info!("Checking: {}", set.game);
+            info!("Checking: {}", set.file);
             let mut parsed = ParsedRecord::from_record(set.clone(), &args.input_folder);
             if parsed.songs.is_empty() {
-                warn!("No songs found for {} - skipping", set.game);
+                warn!("No songs found for {} - skipping", set.file);
                 error_count.fetch_add(1, Ordering::SeqCst);
                 continue;
             }

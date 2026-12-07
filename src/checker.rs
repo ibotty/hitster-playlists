@@ -88,7 +88,6 @@ impl fmt::Display for Issue {
 #[derive(Debug)]
 pub struct CompletenessReport {
     pub file: String,
-    pub game: String,
     pub actual_cards: usize,
     pub issues: Vec<Issue>,
 }
@@ -151,7 +150,6 @@ pub fn check_set(file: &str, folder: &str) -> CompletenessReport {
     let (songs, issues) = check_set_local(file, folder);
     CompletenessReport {
         file: file.to_string(),
-        game: String::new(),
         actual_cards: songs.len(),
         issues,
     }
@@ -179,7 +177,6 @@ pub async fn check_all(
             let issues: Vec<Issue> = songs.iter().flat_map(check_song).collect();
             CompletenessReport {
                 file: set.file.clone(),
-                game: set.game.clone(),
                 actual_cards: count,
                 issues,
             }
