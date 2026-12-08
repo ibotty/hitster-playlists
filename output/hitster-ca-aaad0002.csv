@@ -1,5 +1,7 @@
 Card#,Title,Artist,Year,URL,Hashed Info,Youtube-Title
-310,On perd la tête,LGS - Jacobus,2018,https://www.youtube.com/watch?v=eNat_863KMw,f9e76dd48c6a696a706bc137db24d20e48d4b4b286e1f5c4e75232dfe25b1213,On perd la tête (feat. Jacobus)
+312,Fous n'importe où,Daniel Bélanger,2001,https://www.youtube.com/watch?v=4IHnFvyr0P4,12f8f4618531fdcff2fb83e6f34284df5decc9f06b1dcce675d5f0fa5e2e7c40,Fous n'importe où
+311,Baila,Ima,2002,https://www.youtube.com/watch?v=IlvHzE9oLQI,f8d9be11ebc511f29716075972cb8d77b513e5b14d195fa54407caaa91aa1446,Baila
+310,On perd la tête,LGS,2018,https://www.youtube.com/watch?v=NLIALcYztrk,6d0ab7ddf9d1e08968900ff03816ec0677d344744ecd202a95f06560f92fe1f2,On perd la tête
 309,La complainte du phoque en Alaska - 2008 Digital Remaster,Beau Dommage,2016,https://www.youtube.com/watch?v=JWKpzJrli9c,cfc92783096cba9cbc74ce06ff918363036172e78ec68248cd4ba49f36271ba6,La Complainte Du Phoque En Alaska (Remastered)
 308,Tout le monde en même temps,Louis-Jean Cormier,2012,https://www.youtube.com/watch?v=vQHrpwabXFM,a1ef13fbe5c7099f5c152839c4007c1b39dcacac0ae4b73f929d5a75075a73c9,Tout le monde en même temps
 307,Siffler sur la colline,Joe Dassin,1969,https://www.youtube.com/watch?v=GhcRIVn66B8,c41c6f2a1cc5076d67f5cb46fd972967d484170626fb00ea73698483559b244a,Siffler sur la colline
@@ -89,7 +91,7 @@ Card#,Title,Artist,Year,URL,Hashed Info,Youtube-Title
 223,Douliou Douliou Saint-Tropez,Jenny Rock,2022,https://www.youtube.com/watch?v=k4dr0A2xaMc,623d3967f90b0ed86bc20d4e50d9d47f31ad11b1ef04e61211ed0623c10d7e87,Douliou Douliou Saint-Tropez
 222,C'est moi,Marie-Mai,2009,https://www.youtube.com/watch?v=O1w7iBukwMg,912bc330e1c7e44436e0c0237053e3574a1270721cee9523790ed6fb3e498861,C'est moi
 221,L'Aziza,Daniel Balavoine,1985,https://www.youtube.com/watch?v=XSsk95YjGHQ,b352df6459e6331b4224e568e16b668eebb43329d032cf9bebec4d66faf65b5f,L'Aziza
-220,Gens du pays,Gilles Vigneault - Les Charbonniers De L'enfer,2007,https://www.youtube.com/watch?v=qleQPWILsnw,277be96f6971a22d19a11e2737ab0d5d5b8f89d1676638546c425700267e74e4,Gens du pays
+220,Gens du pays,Gilles Vigneault,2018,https://www.youtube.com/watch?v=-aso5_-PdoI,9d5adcb31ae826278f46cb8c545910d9477d17e6f051e5ceb5b1d01b4dff4d74,Gens du pays
 219,La ballade de Jean Batailleur,Zachary Richard,1996,https://www.youtube.com/watch?v=ueTZ2622ZtA,89c8520d136b6f608b208b34e31a0e62cac1da5c99cf5fe8fd2a07f41c0e9f25,La ballade de Jean Batailleur
 218,Que je t'aime,Sylvain Cossette,2012,https://www.youtube.com/watch?v=8iMEdCwY_Pg,4cc76c90b2bcd38ef71fd931d08bd6f44032307063841f8b0044bb73b9346901,Que je t'aime
 217,Danser pour danser,Martine Chevrier,1989,https://www.youtube.com/watch?v=wRX42zogX4Y,b46b626f8d856a84331b28fbe028ce6ec816bed314c3bc1bfa92b18a540531d7,Danser pour danser
@@ -178,7 +180,7 @@ Card#,Title,Artist,Year,URL,Hashed Info,Youtube-Title
 134,Provocante,Marjo,1990,https://www.youtube.com/watch?v=_g7pWYRGIIU,f074124d07f32648d5d88c2c7353a9c94359775bdcb2d40358be54dbce1a9cf3,Provocante
 133,Femme Like U,K.Maro,2004,https://www.youtube.com/watch?v=2VHjhYGWBP4,1bbf9ba58dd6f78a7118090199645ae580bbfd7fe1dba90beafbfd0f09a76298,Femme Like U
 132,Dale Hawerchuk,Les Dales Hawerchuk,2005,https://www.youtube.com/watch?v=_mKYHVn9Ua8,bb408c79d90783b699220af21f4ab6463e0c9e4cb75a92e4df0b3a5014c8921d,Dale Hawerchuk
-131,L'amour a pris son temps,Nathalie Simard,2019,https://www.youtube.com/watch?v=jIMiHU-mFoc,15271dbf481516fd8263fd5e5b732d99fbff51735ad1b2ebe9b7a59e281271e8,L'amour a pris son temps
+131,L'amour a pris son temps,Nathalie Simard,2023,https://www.youtube.com/watch?v=OBlsUNFVS68,90c0f4fbbbccd516329ab75a69099aae3d6ee70f4006cedbd01f8c79464b0385,L'amour a pris son temps
 130,T'es dans la lune,Les BB,1988,https://www.youtube.com/watch?v=G36cHcPrQG8,1fab3aa89302ba86f9db28fd7f89dad933536d48c8a6b84fbab509b134585766,T'es dans la lune
 129,Remède miracle,Mes Aïeux,2000,https://www.youtube.com/watch?v=fP1t-HR99Jk,b2e81b6071dda5904622bb5bc7e9e6148135f80f51dc6692c362fcb4bb6e04ff,Remède miracle
 128,Un amour qui ne veut pas mourir,Renée Martel,2006,https://www.youtube.com/watch?v=FqxBlSy4rvc,6c445def2e10d6e2e5c961a694cec5abd94c0c6a1869f305c2012d4606fe5a2e,Un amour qui ne veut pas mourir

@@ -65,7 +65,7 @@ Card#,Title,Artist,Year,URL,Hashed Info,Youtube-Title
 245,All You Need Is Love,The Beatles,2014,https://www.youtube.com/watch?v=qS3NYABbfZc,73db5820062ef1f48b34211a2205bf269c02cb7b21562a709d9a4c512a3de838,All You Need Is Love
 244,Bailando por Ahi,Juan Magán,2012,https://www.youtube.com/watch?v=g5Wg-M7BckM,420e05c242612d61902f555f11901be511ad8b1412cf52c6c58ea05c2d311006,Bailando por Ahi
 243,I Will Always Love You,Whitney Houston,1992,https://www.youtube.com/watch?v=tP0zj220CbQ,8fc7ff52d0b332702a65d27db724025ab6c3062c86f82dce4b3c24e9f5426677,I Will Always Love You
-242,Cheerleader,OMI,2014,https://www.youtube.com/watch?v=BKN3FLg0Qn4,e5b631e5ebdbf11652c08cadfcde6764746e24b819528b2c5c72665ea1eca3da,Cheerleader
+242,Cheerleader (Felix Jaehn Remix) - Radio Edit,OMI - Felix Jaehn,2015,https://www.youtube.com/watch?v=qnhcR7HNZ5U,4f75ed3e5c6b098f3d5b13184fe6a66d8cd78657342a70af98678c10ffcef37c,Cheerleader (Felix Jaehn Remix Radio Edit)
 241,Toda,Malú,2013,https://www.youtube.com/watch?v=rNIr35cRnZE,98ba0757f5f4e26dcf770d56fd55699b0778199266bc584e8ab6eeeb8f7db718,Toda
 240,Woman To Woman,Joe Cocker,1987,https://www.youtube.com/watch?v=WVW5W9BkSBA,7201cce197ebdcb823c655fc25d4548b136c094d667891afd02a7e55299cabf9,Woman To Woman
 239,Say It Right,Nelly Furtado,2006,https://www.youtube.com/watch?v=7JFtfM9rVvQ,621c2e0f77d58e12c1313884f215e60613ae8a3bdb763ae6743b38aa026a03ca,Say It Right
@@ -143,7 +143,7 @@ Card#,Title,Artist,Year,URL,Hashed Info,Youtube-Title
 167,New Rules,Dua Lipa,2017,https://www.youtube.com/watch?v=4NNqU8PqMu0,0acf6392220aacb8b7758f8a7902173e156f9eacd9a355fdf17f10ca6e2dd777,New Rules
 166,Flor de Lis,Djavan,1976,https://www.youtube.com/watch?v=A0ueq_sTy00,798148f2e9145b08d81fc1ac7f9414138d41029d1cf6c66274d138f73b7a88c3,Flor de Lis
 165,Barbie Girl,Aqua,1997,https://www.youtube.com/watch?v=77zog6Up_Yg,811a243ff4d5eb4d8fa922978ab2d3920241c6828065ff64545307831ed7f2ea,Barbie Girl
-164,I Feel for You,Chaka Khan,1984,https://www.youtube.com/watch?v=TbDYrcz21QI,75cfc979272e4a73f721d75baaa023e78a847b05c63297649ea79bb44f1a68b2,I Feel for You
+164,I Feel You,Depeche Mode,1993,https://www.youtube.com/watch?v=6uwtr_Ix9Xc,7626b647cb66610fb9ea3d15c75c596e4eb7eb0635795ba2fea51ead662d8b6d,I Feel You
 163,El talismán,Rosana,1996,https://www.youtube.com/watch?v=F7HZxYd_88c,f4e78f5ebb0138a149b46a1288f889680a82c4ab80ea03e5730b8ef723132601,El talismán
 162,Losing My Mind,Liza Minnelli,1989,https://www.youtube.com/watch?v=d-8n-EXMwrQ,0d6655bd926f259a18097d3acd62dd7f21182dc3d85795b9ba716341ecf9bf15,Losing My Mind
 161,Baby Jane - 2008 Remaster,Rod Stewart,1983,https://www.youtube.com/watch?v=ugh01_NBtiA,31efa43192cbc3876e4906101db11af5697f4d2406f9f123de0e0f3ead0b2c0f,Baby Jane (2008 Remaster)
@@ -201,6 +201,7 @@ Card#,Title,Artist,Year,URL,Hashed Info,Youtube-Title
 109,Flaca,Andrés Calamaro,1997,https://www.youtube.com/watch?v=uEV4RqqnlSE,23867c9b9241f0b9d79ec935037116264cd93477cab289da0932641bd820db3e,Flaca
 108,Dejad que las niñas se acerquen a mí,Hombres G,1985,https://www.youtube.com/watch?v=ZCpJnqTn5uY,abd122e69c1818848c3dfaf7f79f49980f2200d6e77f35481e20331d02fdb76b,Dejad que las niñas se acerquen a mí
 107,Caminando por la vida,Melendi,2005,https://www.youtube.com/watch?v=d-4hcL6S57s,4d64192e687be1d6de92a243f69c64c13284052bb9fa1fd412f85804ecf3f372,Caminando por la vida
+106,Voy a pasármelo bien,Hombres G,1989,https://www.youtube.com/watch?v=px23KFw46fo,3db4456cad6a37ef955ccfc45eb1dcad1dabaec8177ebc48a09f14fa623d412d,Voy a pasármelo bien
 105,Somebody to Love,Jefferson Airplane,1967,https://www.youtube.com/watch?v=RD4TFzkY5F0,a718e9660614b04f2e8d9ca463e2fdf46d9f4fa3e99ac295f1f1607aec3f382f,Somebody to Love
 104,Entre tú y mil mares,Laura Pausini,2000,https://www.youtube.com/watch?v=UCF7BZV-YXs,853651c14aa532eac91637c9a1f2fc885720a24e3fa421918968a14dc48cef55,Entre tú y mil mares
 103,Diamonds,Rihanna,2012,https://www.youtube.com/watch?v=4mVo93E9wpU,9965debd305a00e362393de5dca354a82b679fbd922de131d8507aed0d150ab2,Diamonds

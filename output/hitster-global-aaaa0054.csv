@@ -67,7 +67,7 @@ Card#,Title,Artist,Year,URL,Hashed Info,Youtube-Title
 435,River Deep - Mountain High,Ike & Tina Turner,1966,https://www.youtube.com/watch?v=pWK7v0gIHLo,1a1d30972ec68434aac7191332c50c5f86ca69ded08cea6d578e560e46c55be4,River Deep - Mountain High
 434,Paradise,Coldplay,2011,https://www.youtube.com/watch?v=Q0TEUMPIhk8,e7ab9fcf034cc9b3aa9d30ed73b9b31eb051e58887e939b571a1fc7c3a562081,Paradise
 433,Always,Bon Jovi,1994,https://www.youtube.com/watch?v=p__81XMLRvA,346f04ca3ac5e94d371d00d6b71dbce12b74893b27f44fafbdee416ee0b064dd,Always
-432,Itsy Bitsy Teeny Weeny Yellow Polka Dot Bikini,Brian Hyland,2021,https://www.youtube.com/watch?v=8T_-RMVAJ2A,2ac27db33b324b5b434f9d6cddab6eea02987459c9897e73c57189ec55271e35,Itsy Bitsy Teeny Weeny Yellow Polka Dot Bikini
+432,Itsy Bitsy Teenie Weenie Yellow Polka Dot Bikini,Brian Hyland,1961,https://www.youtube.com/watch?v=s9HUWF6xLEA,a46efe6193dc5b7d60a8cf9e2c6fc9a1e162aea498e7ef5e167e080f96fa1107,Itsy Bitsy Teenie Weenie Yellow Polka Dot Bikini (Single Version)
 431,I Don't Want to Be,Gavin DeGraw,2003,https://www.youtube.com/watch?v=DUiAE8IqjFw,0d0f0c05acdd69c6ceeed9d18ea0ea3a833a9a5fe4811d3941dd2159cd0bf2fe,I Don't Want to Be
 430,Carry You Home,Alex Warren,2024,https://www.youtube.com/watch?v=UVtxDwII9q4,4c63ad825151c780dd3ef6bb30d42d73110a2708cb4e95b3f0b0ec74d60cca5c,Carry You Home
 429,Lose Control (feat. Ciara & Fat Man Scoop),Missy Elliott - Ciara - Fatman Scoop,2005,https://www.youtube.com/watch?v=LcR3OvFHp_k,8efe34380fcbd53309585354d02bd5361252d3973127941f2db1bc31d340962b,Lose Control (feat. Ciara & Fat Man Scoop)
@@ -130,7 +130,7 @@ Card#,Title,Artist,Year,URL,Hashed Info,Youtube-Title
 372,Boom Clap,Charli xcx,2014,https://www.youtube.com/watch?v=uFcP7_P0NWg,88d42f6882b2ef4cef474dd8c7508d23d8341af03b7773e8e0cd63cda1d22442,Boom Clap
 371,Be My Lover,La Bouche,2003,https://www.youtube.com/watch?v=P3MtiifXp9k,7fe6f50fd0877f60d3ae725bb4fa73e308776f5535e70cad3d786bb688f432ab,Be My Lover
 370,One Call Away,Charlie Puth,2016,https://www.youtube.com/watch?v=UZiQb_YLsUA,1271bcabeaff2228773c524f8f07230a1819679497f2c294542a0896cec79994,One Call Away
-369,Funny Funny,Sweet,1971,https://www.youtube.com/watch?v=JYq8XkSAuDM,a19d627dfd6b0790e4ce7e7a17f9d48421543efa2625143e97bcdaf98d24afb4,Funny Funny
+369,Funny Funny,The Sweet - Brian Connelly,2023,https://www.youtube.com/watch?v=iZf7o5_Z_dg,faf70771611345824d177c3fe595e82b23265d2ad96f39334fb9ac03597b13e7,The Brian Conley show (it’s a puppet) clip 1993
 368,Jeanny,Falco,1999,https://www.youtube.com/watch?v=Yhh7oWzsTi0,3d8df0a823e9a99bc182f00cb2871d8ed560da6841c5fb76b1f0f8d4e6e36ea0,Jeanny
 367,I'm On Fire,Bruce Springsteen,1984,https://www.youtube.com/watch?v=1VxFS5-klfk,ffc60fc78eaa68e81947d6174ecd221240f2792dbaa4c899ebaae9cfbe1985cb,I'm On Fire
 366,A Guy Is a Guy,Doris Day,1945,https://www.youtube.com/watch?v=ByFhB-C-fwI,904d1d5998f5e34a24b69d207aa3f5c8ff5c4a378544736c064bd4da41cfe4d7,A Guy Is a Guy
@@ -328,7 +328,7 @@ Card#,Title,Artist,Year,URL,Hashed Info,Youtube-Title
 174,Lonely,Akon,2005,https://www.youtube.com/watch?v=2CgESv5CYUw,5eea56650288c3931aac8bb3b63298a533935d5294b46cb2937adbcb9a03cd44,Lonely
 173,Cupid's Chokehold / Breakfast in America - Radio Mix,Gym Class Heroes,2007,https://www.youtube.com/watch?v=cRqTvWWX70Y,3b1a97717d1bd47077b1ddf9a4656a5269025864c27f32236392e3ea52fe2a05,Cupid's Chokehold / Breakfast in America
 172,Torn,Natalie Imbruglia,1997,https://www.youtube.com/watch?v=rIGAt5yvfmw,5a539f8cf1df564162ecf798ebe6741e7943dc5a20fa773721f5b85b53aabf8e,Torn
-171,A Boy Named Sue,Johnny Cash,2011,https://www.youtube.com/watch?v=DD0NfcIon0s,22999406d01df0a092cd4e62a0a19aa1c95e12b5066f2045fda4b0ef8e90b216,A Boy Named Sue
+171,"A Boy Named Sue - Live at San Quentin State Prison, San Quentin, CA - February 1969",Johnny Cash,2002,https://www.youtube.com/watch?v=iGBMok_tqNo,c102e47741eae8b98d7f428bc5a2edd2505c8150db3899b7e589b30539a3560c,"A Boy Named Sue (Live at San Quentin State Prison, San Quentin, CA - February 1969)"
 170,Rapper's Delight,The Sugarhill Gang,2010,https://www.youtube.com/watch?v=bIEFMhQRlRo,f6679b0bd2f91f1d81840a8b433995a71dc7fe24c70c4bd5235d09f41fad673f,Rapper's Delight
 169,Dilemma (feat. Kelly Rowland),Nelly - Kelly Rowland,2002,https://www.youtube.com/watch?v=HTiLJAeYTQY,64bdcf92154633b1f7c333e7ddee43671c6f8b583460688b6d382be4b6545f24,Dilemma
 168,Tsunami - Radio Edit,DVBBS - Borgeous,2013,https://www.youtube.com/watch?v=xpNJ0qzaX4Q,8011a8329788ee76ea3a4324c6d2e9c925cf38e9008c489348b113ce2dae766a,Tsunami (Radio Edit)
@@ -353,7 +353,7 @@ Card#,Title,Artist,Year,URL,Hashed Info,Youtube-Title
 149,Girls Just Want to Have Fun,Cyndi Lauper,1983,https://www.youtube.com/watch?v=gvLMhpzYic0,6552fa0f75cb67d32d7ce10774aa774ef30afdb651da817f5600aac500a791b0,Girls Just Want to Have Fun
 148,Suzanne,Leonard Cohen,1967,https://www.youtube.com/watch?v=wj3QkLFBhWs,c8f3b2914991257e85a5bb551739b1c2dee22a57725e91ba6305b1a96d7cc308,Suzanne
 147,As Long as You Love Me,Backstreet Boys,1997,https://www.youtube.com/watch?v=m8_t0L_CtVU,6d1203f1ef471fceb816960519b3b6e33dcb96a079c824b2a26415bbe6b3ed74,As Long as You Love Me
-146,Who's Johnny,El DeBarge,1986,https://www.youtube.com/watch?v=F5V1nSUgYA4,6fc7d0be3d6bcc1ede77d9328d7ded819f7d25be3e05da67d0712e0f0a1a8997,Who's Johnny
+146,Who's Johnny,DeBarge,2000,https://www.youtube.com/watch?v=yA9WhYnsD_4,d1cb522d8d3683557f8fddeda55f5f9ad05d90dabed74d5e57048df04bfadbcf,El DeBarge - Who's Johnny (High Quality)
 145,"Get Up, Stand Up",Bob Marley & The Wailers,1973,https://www.youtube.com/watch?v=MjacySOy7ps,d081be481a12afb4a3f9474f4fe5b1e09d4ffeb4a0a4b2aa4d4cdbfcc06f6cb7,"Get Up, Stand Up"
 144,Stand By Your Man,Tammy Wynette,1964,https://www.youtube.com/watch?v=BbJYYgO0mrY,319fb210250583cd58101e71af18bef44698e9a4f2fa4d0d6df54f824de60b59,Stand By Your Man
 143,Patricia,Pérez Prado,1958,https://www.youtube.com/watch?v=-KSLkrR3cR4,1e57f7ca4e36f7215e24d55b51c3569fc9550b94ea9c6725b09c280cf7153eb8,Patricia
@@ -419,7 +419,7 @@ Card#,Title,Artist,Year,URL,Hashed Info,Youtube-Title
 83,Ben - Single Version,Michael Jackson,1972,https://www.youtube.com/watch?v=i7TTSzfs2kw,835f4ca4a2a6fb2d911002a95e0a38e1add7271860d28b49745294e4e076aa2b,Ben (Single Version)
 82,Someone Like You,Adele,2011,https://www.youtube.com/watch?v=XqoanTj5pNY,0a69e180e20f84a8de93d4e604b1dbc9aa8fe5a6e409f8f0e44edd6b63851bcb,Someone Like You
 81,Master Blaster (Jammin'),Stevie Wonder,2002,https://www.youtube.com/watch?v=44F34jc7wGI,7a5075e88c02ddd95286a6ec1b7ed65ffd88c92ecc2212fa5be13b68ddf0eea6,Master Blaster (Jammin')
-80,Do That To Me One More Time,Captain & Tennille,1999,https://www.youtube.com/watch?v=033b90AnkKg,d058cfb99c5aab5be61c677e7aa6534c2943e3c4185c5836549428382c265e97,Do That To Me One More Time
+80,Do That To Me One More Time,Captain & Tennille,1979,https://www.youtube.com/watch?v=Z8f4FT2yL1M,3cd605e821d4f530ecdeed928acbf062310c1a44fe9e1af750c3e5e5db296f67,Do That To Me One More Time
 79,Lose Control,MEDUZA - Becky Hill - Goodboys,2019,https://www.youtube.com/watch?v=cb-swqOkK-Q,ef94cceda8bd16742400e552c3aa9078f2a44db648916c4be5812163ca82164a,Lose Control
 78,Stand By Me,Ben E. King,1962,https://www.youtube.com/watch?v=IRjg8QkrkyM,eb659a81a39599415e09a7c91a922257dfdb6ddb7a80e56f923fcd4cd69c0907,Stand By Me
 77,Bleeding Love,Leona Lewis,2007,https://www.youtube.com/watch?v=wfipx3OkFuo,785fab68a605c133e6ea36d9346264584d5292b2fd39a1b693844eb3d5a741c7,Bleeding Love
